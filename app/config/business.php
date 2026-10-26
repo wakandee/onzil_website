@@ -1,0 +1,68 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * All business content is defined here; basic contacts come from the root .env.
+ * Leave optional values empty until supplied and approved. No prices belong here.
+ * Photos: ['src' => '/assets/images/name.webp', 'alt' => '...', 'caption' => '...',
+ *          'verified' => true, 'width' => 1200, 'height' => 800]
+ * Testimonials: ['quote' => '...', 'name' => '...', 'approved' => true]
+ * Never place passwords in this file.
+ */
+return [
+    'name' => 'ONZIL LIMITED',
+    'tagline' => 'Reliable Materials. Reliable Transport. Reliable Service.',
+    'phone' => $env('ONZIL_PHONE'),
+    'whatsapp' => $env('ONZIL_WHATSAPP'),
+    'email' => $env('ONZIL_EMAIL'),
+    'enquiry_to' => $env('ENQUIRY_TO'),
+    'logo' => '',
+    // Local approved WebP assets; leave empty for the finished text/icon design.
+    'hero_image' => '',
+    'hero_image_alt' => '',
+    'share_image' => '',
+    'share_image_alt' => '',
+    'address' => '',
+    'yard_location' => '',
+    'map_url' => '',
+    'map_embed_url' => '',
+    'business_hours' => [],
+    'service_areas' => [],
+    'social_links' => [],
+    'photos' => [],
+    'testimonials' => [],
+    'equipment_arrangements' => [],
+    'specifications' => [],
+    'payment_information' => [],
+    'faqs' => [
+        ['question' => 'How do I get a quotation?', 'answer' => 'Send your details through the enquiry form, WhatsApp or phone. We review your requirements and send you a quotation directly. The website does not calculate or display quotation figures.'],
+        ['question' => 'How do I order?', 'answer' => 'Tell us what you need and where you need it. Once we have sent your quotation, agree on the materials or services, payment arrangements and delivery or work schedule with ONZIL.'],
+        ['question' => 'What should I include in my message?', 'answer' => 'Include what you need, the approximate quantity if known, delivery location and when you need it. Mention any access restrictions, and share your name and phone number so we can contact you. An email address is optional.'],
+        ['question' => 'What if I don\'t know the quantity?', 'answer' => 'Describe your project and we will guide you. You do not need to calculate a quantity before getting in touch.'],
+        ['question' => 'Where do you deliver, and what are the delivery charges?', 'answer' => 'Send us your county, town and site location so we can confirm delivery. Charges depend on the material, quantity, distance and site access. Availability, costs and timelines are confirmed in the quotation.'],
+        ['question' => 'What site access information do you need?', 'answer' => 'Tell us about narrow gates, steep or rough roads, overhead restrictions, turning space and the unloading area. We review access before confirming the transport or equipment arrangements.'],
+        ['question' => 'Is equipment available, and what arrangements apply?', 'answer' => 'Tell us the task and your preferred timing. Availability, specifications and service arrangements are confirmed when ONZIL responds. Any sale, hire or operator arrangements must be agreed with ONZIL.'],
+        ['question' => 'Can I choose a delivery date?', 'answer' => 'Tell us when you need the materials or service. We confirm scheduling after reviewing availability, the destination and site access. Do not assume a date is booked until ONZIL confirms it.'],
+        ['question' => 'How do I pay?', 'answer' => 'Payment arrangements are confirmed when we send your quotation.'],
+    ],
+    'services' => [
+        ['id' => 'sand-ballast', 'name' => 'Sand and ballast', 'category' => 'Construction Materials',
+            'description' => 'Materials for concrete, masonry and general construction.', 'applications' => ['Concrete preparation', 'Masonry and general building work'], 'image' => ''],
+        ['id' => 'murram-foundation-stones', 'name' => 'Murram and foundation stones', 'category' => 'Construction Materials',
+            'description' => 'Materials for filling, groundwork and foundations.', 'applications' => ['Murram filling and groundwork', 'Foundation stonework'], 'image' => ''],
+        ['id' => 'machine-cut-stones', 'name' => 'Machine-cut building stones', 'category' => 'Construction Materials',
+            'description' => 'Building stones for masonry and wall construction.', 'applications' => ['Walling for homes and commercial buildings', 'Masonry partitions'], 'image' => ''],
+        ['id' => 'building-bricks', 'name' => 'Building bricks', 'category' => 'Construction Materials',
+            'description' => 'Bricks for walling and other masonry applications.', 'applications' => ['Wall construction', 'General masonry work'], 'image' => ''],
+        ['id' => 'transport-tippers', 'name' => 'Material transportation and tipper truck services', 'category' => 'Transport and Site Services',
+            'description' => 'Transport for construction materials to your site.', 'applications' => ['Moving construction materials', 'Delivery of bulk materials to site'], 'image' => ''],
+        ['id' => 'excavation-loading', 'name' => 'Excavation and loading services', 'category' => 'Transport and Site Services',
+            'description' => 'Support for site preparation, excavation and material loading.', 'applications' => ['Site preparation and excavation', 'Loading material for movement'], 'image' => ''],
+        ['id' => 'supply-delivery', 'name' => 'General construction material supply and delivery', 'category' => 'Transport and Site Services',
+            'description' => 'Material supply and delivery for individual and commercial projects.', 'applications' => ['Coordinating materials for a build', 'Delivery to individual and commercial projects'], 'image' => ''],
+        ['id' => 'mixer-vibrator', 'name' => 'Concrete mixer and vibrator services', 'category' => 'Equipment and Formwork',
+            'description' => 'Support for concrete mixing and compaction work.', 'applications' => ['Mixing concrete', 'Compacting freshly placed concrete'], 'image' => ''],
+        ['id' => 'formwork', 'name' => 'Shuttering/formwork materials', 'category' => 'Equipment and Formwork',
+            'description' => 'Materials to support formwork for concrete construction.', 'applications' => ['Supporting concrete during casting', 'Forming slabs, beams and columns'], 'image' => ''],
+    ],
+];

@@ -1,0 +1,16 @@
+Options -Indexes -MultiViews
+DirectoryIndex public/index.php
+<FilesMatch "(?i)(^\.|\.(?:md|log|sql|ini|bak|zip)$)">
+    Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^(?:app|storage|vendor|tests|docs|tools)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:composer\.(?:json|lock)|phpunit\.xml)$ - [F,END,NC]
+# Internal public/ rewrites must be allowed through on subsequent processing.
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^assets/(.*)$ public/assets/$1 [END]
+RewriteRule ^ public/index.php [END]
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain application/xml application/json
+</IfModule>
