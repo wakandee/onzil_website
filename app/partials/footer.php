@@ -10,6 +10,11 @@
 </nav></div>
 <div><h2>Let's talk about your project</h2><?php require __DIR__ . '/contact-links.php'; require __DIR__ . '/social-links.php'; ?></div>
 </div>
+<details class="photo-credits"><summary>Photo credits</summary>
+<p>Service photos are illustrative. They do not show ONZIL-owned projects, stock or equipment.</p>
+<ul><?php foreach (json_decode(file_get_contents(__DIR__ . '/../config/photo-credits.json'), true, 512, JSON_THROW_ON_ERROR) as $credit): ?>
+<li><a href="<?= e($credit['source']) ?>" rel="noopener noreferrer"><?= e($credit['title']) ?></a> &mdash; <?= e($credit['author']) ?>. <a href="<?= e($credit['license_url']) ?>" rel="noopener noreferrer"><?= e($credit['license']) ?></a>. <?= e($credit['changes']) ?></li>
+<?php endforeach; ?></ul></details>
 <p class="copyright">&copy; <?= date('Y') ?> <?= e($business['name']) ?></p>
 </div>
 </footer>

@@ -16,3 +16,6 @@ main{padding-block:36px 72px;min-height:60vh}h1,h2,h3{line-height:1.14;letter-sp
 /* Compact, decorative icons keep link labels readable without an icon font. */
 .nav-icon{flex:0 0 18px;vertical-align:middle}.main-navigation a,.footer-navigation a{gap:8px}.main-navigation a{white-space:nowrap}.brand{flex-shrink:0}.brand-logo{width:44px;height:44px;object-fit:contain}.hero-photo{display:block;width:100%;height:auto}.photo-toolbar button[hidden]{display:none}.photo-toolbar{flex-wrap:wrap}.photo-toolbar button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(min-width:64rem) and (max-width:79.999rem){.header-inner{flex-wrap:wrap}.menu-ready .menu-toggle{display:flex}.main-navigation,.menu-ready .main-navigation{flex-direction:column;align-items:stretch;width:100%}.menu-ready .main-navigation{display:none}.menu-ready.menu-open .main-navigation{display:flex}}
+
+.photo-credits{margin-block:24px;max-width:75ch;font-size:.82rem}.photo-credits summary{cursor:pointer;padding-block:12px}.photo-credits li{margin-block:12px;overflow-wrap:anywhere}.service-photo{width:100%;aspect-ratio:20/13;object-fit:cover}
+

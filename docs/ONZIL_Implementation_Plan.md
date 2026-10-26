@@ -1,11 +1,11 @@
 # ONZIL LIMITED - New Build Implementation Plan
 
-Revision: 12
+Revision: 13
 Updated: 26 October 2026
 Source of truth: the latest standalone-build prompt supplied by the user.
 Target project: D:\Xampp\htdocs\onzil
 Stack: PHP, semantic HTML, custom CSS and vanilla JavaScript.
-Status: Cloudflare design-review preview deployed at https://www.onzil.workers.dev (version 20a6f1a4-0021-4c8a-a760-e99d80f8018f). Steps 1-5 and 7 implemented; automated checks passed. All 89 Cloudflare preview contract checks and 57 live HTTP checks passed for the new www target, including canonical URLs. Client design approval and browser visual checks remain pending. Step 6 email delivery, spam protection and acceptance deduplication remain deferred; enquiries are not accepted or emailed.
+Status: Cloudflare design-review preview deployed at https://www.onzil.workers.dev (version 2d5eb493-b1ec-45d8-af10-a2e3acabd294). Steps 1-5 and 7 implemented; automated checks passed. All 89 Cloudflare preview contract checks and 57 live HTTP checks passed for the new www target, including canonical URLs. Client design approval and browser visual checks remain pending. Step 6 email delivery, spam protection and acceptance deduplication remain deferred; enquiries are not accepted or emailed.
 
 ## Revised execution order - 24 October 2026
 
@@ -402,3 +402,6 @@ Provide:
 | 13. Deliverable and handover | 9-10 |
 
 This revision supersedes all earlier build and form requirements. No earlier application code or page content is part of the implementation.
+
+
+Service photography update (26 October 2026): replaced the nine icon cards with licensed real photographs from Wikimedia Commons and Pexels. Sources and licence details are in docs/photo-sources.md and the public Photo credits disclosure. These are illustrative service images, not verified ONZIL projects; Gallery remains disabled. Images are locally served WebP with dimensions and lazy loading. All 89 Cloudflare contract checks passed after the update.

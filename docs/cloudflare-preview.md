@@ -1,6 +1,6 @@
 # Cloudflare preview deployment
 
-Status on 26 October 2026: deployed successfully from the Windows PowerShell session. Version: 20a6f1a4-0021-4c8a-a760-e99d80f8018f. Release: release-20261026-033437. Seven pages and nine service-prefilled forms are live for client design review.
+Status on 26 October 2026: deployed successfully from the Windows PowerShell session. Version: 2d5eb493-b1ec-45d8-af10-a2e3acabd294. Release: release-20261026-035041. Seven pages and nine service-prefilled forms are live for client design review.
 
 Target: https://www.onzil.workers.dev
 The original onzil-preview deployment remains available. Future deployments now target the www Worker. Existing onzil-staging is not targeted or changed.
@@ -27,3 +27,6 @@ The origin-variable collision with bootstrap.php was fixed. All 89 preview check
 Rerun live HTTP checks using PowerShell 7: pwsh -File tools\cloudflare\verify-live.ps1. Client review should cover mobile/desktop appearance and navigation; automated visual browser checks remain outstanding.
 
 Never publish .env, storage, saved login files, logs or PHP source as public static assets. The generated release contains only Worker code, public settings, asset files and Wrangler configuration. Any future production backend must be implemented and tested separately before accepting enquiries.
+
+
+Service photography update (26 October 2026): replaced the nine icon cards with licensed real photographs from Wikimedia Commons and Pexels. Sources and licence details are in docs/photo-sources.md and the public Photo credits disclosure. These are illustrative service images, not verified ONZIL projects; Gallery remains disabled. Images are locally served WebP with dimensions and lazy loading. All 89 Cloudflare contract checks passed after the update.
