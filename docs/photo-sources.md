@@ -19,3 +19,6 @@ Real internet photographs, used illustratively; these do not identify ONZIL-owne
 - transport-tippers: Tipper truck at a construction site — Solomon Onyeagoro. Pexels License (https://www.pexels.com/license/). Source: https://www.pexels.com/photo/30339037/. Cropped, resized and compressed to WebP.
 
 - supply-delivery: Trucks moving through a construction site in Konza, Kenya — Stanley Kissinger. Pexels License (https://www.pexels.com/license/). Source: https://www.pexels.com/photo/10974981/. Cropped, resized and compressed to WebP.
+## Hero photograph
+
+Excavator loading a dump truck by Deyler Rivera Segura. Source: https://www.pexels.com/photo/29506754/ � Pexels License: https://www.pexels.com/license/. Supplied locally; resized to 640, 960 and 1600px WebP variants. Illustrative stock photography, not an ONZIL fleet or project claim.

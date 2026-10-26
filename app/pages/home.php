@@ -1,4 +1,4 @@
-<section class="hero">
+<section class="hero hero-with-photo">
 <div class="hero-copy">
 <p class="eyebrow">Construction supply &amp; site services</p>
 <h1>Quality Construction Materials.<br><span>Delivered to Your Site.</span></h1>
@@ -10,13 +10,13 @@
 </div>
 </div>
 <?php if (($heroImage = local_image($business['hero_image'] ?? '')) && !empty($business['hero_image_alt'])): ?>
-<img class="hero-photo" src="<?= e(site_url($config, $business['hero_image'])) ?>" alt="<?= e($business['hero_image_alt']) ?>" width="<?= $heroImage['width'] ?>" height="<?= $heroImage['height'] ?>" loading="eager" fetchpriority="high" decoding="async">
+<img class="hero-photo" src="<?= e(site_url($config, $business['hero_image'])) ?>" srcset="<?= e(site_url($config, '/assets/images/hero-loading-640.webp')) ?> 640w, <?= e(site_url($config, '/assets/images/hero-loading-960.webp')) ?> 960w, <?= e(site_url($config, '/assets/images/hero-loading-1600.webp')) ?> 1600w" sizes="(min-width: 1024px) 550px, calc(100vw - 40px)" alt="<?= e($business['hero_image_alt']) ?>" width="<?= $heroImage['width'] ?>" height="<?= $heroImage['height'] ?>" loading="eager" fetchpriority="high" decoding="async">
 <?php endif; ?>
 <div class="hero-brand-line"><span aria-hidden="true" class="brand-line-symbol">+</span><p><?= e($business['tagline']) ?></p><span class="hero-label">ONZIL LIMITED</span></div>
 </section>
 <section class="services-section" aria-labelledby="services-title">
 <div class="section-heading"><div><p class="eyebrow">What we do</p><h2 id="services-title">The right support.<br>From the ground up.</h2></div><p>Materials for your build. Transport to your site. Services to help the work move forward.</p></div>
-<?php require __DIR__ . '/../partials/service-groups.php'; ?>
+<?php require __DIR__ . '/../partials/service-summary.php'; ?>
 </section>
 
 <section class="content-section content-split"><div><p class="eyebrow">About ONZIL</p><h2>Supply, transport and service. Working together.</h2></div><div><p>ONZIL LIMITED supplies construction materials and provides transport and site services for individual and commercial projects in Kenya.</p><p>Whether you are building a home, working as a fundi or coordinating a larger development, tell us what the job needs.</p><a href="<?= e(site_url($config, '/about-us')) ?>">Get to know ONZIL <span aria-hidden="true">&#8594;</span></a></div></section>

@@ -79,5 +79,14 @@
     "license": "Pexels License",
     "license_url": "https://www.pexels.com/license/",
     "changes": "Cropped, resized and compressed to WebP."
+  },
+  {
+    "service": "hero",
+    "title": "Excavator Loading Dump Truck at Construction Site",
+    "author": "Deyler Rivera Segura",
+    "source": "https://www.pexels.com/photo/29506754/",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "changes": "Resized and compressed to WebP in 640, 960 and 1600 pixel widths."
   }
 ]

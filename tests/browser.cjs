@@ -59,7 +59,7 @@ function check(ok,label){assert.ok(ok,label);checks++;}
     const draft=new URL(await page.locator('#enquiry-whatsapp').getAttribute('href')).searchParams.get('text');
     check(draft.includes('Synthetic browser test') && draft.includes('Edited request'),'WhatsApp draft contents');
     await page.emulateMedia({reducedMotion:'reduce'});await page.goto(base+'/');
-    check(await page.locator('.service-card').first().evaluate(e=>getComputedStyle(e).transitionDuration==='0s'),'reduced motion');
+    check(await page.locator('.service-summary').first().evaluate(e=>getComputedStyle(e).transitionDuration==='0s'),'reduced motion');
     await page.keyboard.press('Tab');check(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),'skip link keyboard access');
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallback=await noJS.newPage();await fallback.goto(base+'/contact');
