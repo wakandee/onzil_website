@@ -1,0 +1,69 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "hero": "/assets/images/hero-materials-400.webp",
+  "initialTextAssets": [
+    {
+      "asset": "/assets/styles/site.css",
+      "encodedBytes": 5658,
+      "transferBytes": 5958
+    },
+    {
+      "asset": "/assets/scripts/site.js",
+      "encodedBytes": 1079,
+      "transferBytes": 1379
+    }
+  ],
+  "warmTextAssets": [
+    {
+      "asset": "/assets/styles/site.css",
+      "transferBytes": 0
+    },
+    {
+      "asset": "/assets/scripts/site.js",
+      "transferBytes": 0
+    }
+  ],
+  "serviceImages": [
+    {
+      "service": "sand-ballast",
+      "image": "/assets/images/sand-ballast-supplied-400.webp"
+    },
+    {
+      "service": "murram-foundation-stones",
+      "image": "/assets/images/murram-foundation-stones-400.webp"
+    },
+    {
+      "service": "machine-cut-stones",
+      "image": "/assets/images/machine-cut-stones-supplied-400.webp"
+    },
+    {
+      "service": "building-bricks",
+      "image": "/assets/images/building-bricks-400.webp"
+    },
+    {
+      "service": "transport-tippers",
+      "image": "/assets/images/isuzu-fvz-supplied-400.webp"
+    },
+    {
+      "service": "excavation-loading",
+      "image": "/assets/images/excavation-loading-400.webp"
+    },
+    {
+      "service": "supply-delivery",
+      "image": "/assets/images/supply-delivery-400.webp"
+    },
+    {
+      "service": "mixer-vibrator",
+      "image": "/assets/images/mixer-vibrator-400.webp"
+    },
+    {
+      "service": "formwork",
+      "image": "/assets/images/formwork-400.webp"
+    }
+  ],
+  "scope": "Local Apache resource checks only; no field Core Web Vitals, external TLS or production speed measurement."
+}

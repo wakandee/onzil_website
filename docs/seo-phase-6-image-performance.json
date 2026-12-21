@@ -1,0 +1,1869 @@
+{
+  "profiles": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "dpr": 1
+    },
+    {
+      "name": "mobile-retina",
+      "width": 390,
+      "dpr": 2
+    },
+    {
+      "name": "tablet-retina",
+      "width": 768,
+      "dpr": 2
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "dpr": 1
+    }
+  ],
+  "samples": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "index": 0,
+      "source": "/assets/images/hero-materials-1024.webp",
+      "selected": "/assets/images/hero-materials-400.webp",
+      "width": 350,
+      "alt": "Piles of sand and ballast with construction vehicles at a material yard",
+      "decoded": true,
+      "bytes": 22480
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-400.webp",
+      "width": 296,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 24648
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 1,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-400.webp",
+      "width": 296,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 30380
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 2,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "width": 296,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 15456
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 3,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-400.webp",
+      "width": 296,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 18844
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 4,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "width": 296,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 5,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-400.webp",
+      "width": 296,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 6,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-400.webp",
+      "width": 296,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 14726
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 7,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-400.webp",
+      "width": 296,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "index": 8,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-400.webp",
+      "width": 296,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 20300
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "width": 296,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "index": 1,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-400.webp",
+      "width": 296,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "index": 2,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-400.webp",
+      "width": 296,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "index": 3,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-400.webp",
+      "width": 296,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 20300
+    },
+    {
+      "profile": "mobile",
+      "route": "/sand-and-ballast",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-400.webp",
+      "width": 350,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 24648
+    },
+    {
+      "profile": "mobile",
+      "route": "/murram-and-foundation-stones",
+      "index": 0,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-400.webp",
+      "width": 350,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 30380
+    },
+    {
+      "profile": "mobile",
+      "route": "/machine-cut-stones",
+      "index": 0,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "width": 350,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 15456
+    },
+    {
+      "profile": "mobile",
+      "route": "/building-bricks",
+      "index": 0,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-400.webp",
+      "width": 350,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 18844
+    },
+    {
+      "profile": "mobile",
+      "route": "/tipper-truck-hire",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "width": 300,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/excavation-and-loading",
+      "index": 0,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-400.webp",
+      "width": 350,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/construction-material-delivery",
+      "index": 0,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-400.webp",
+      "width": 350,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 14726
+    },
+    {
+      "profile": "mobile",
+      "route": "/concrete-mixer-and-vibrator",
+      "index": 0,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-400.webp",
+      "width": 350,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/formwork-materials",
+      "index": 0,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-400.webp",
+      "width": 350,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 20300
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/",
+      "index": 0,
+      "source": "/assets/images/hero-materials-1024.webp",
+      "selected": "/assets/images/sand-ballast-supplied.webp",
+      "width": 350,
+      "alt": "Piles of sand and ballast with construction vehicles at a material yard",
+      "decoded": true,
+      "bytes": 102332
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-640.webp",
+      "width": 296,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 47576
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 1,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-640.webp",
+      "width": 296,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 48884
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 2,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "width": 296,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 30546
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 3,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-640.webp",
+      "width": 296,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 31192
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 4,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 296,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 5,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 296,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 6,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-640.webp",
+      "width": 296,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 26458
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 7,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 296,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "index": 8,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 296,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 296,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "index": 1,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 296,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "index": 2,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 296,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "index": 3,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 296,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/sand-and-ballast",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied.webp",
+      "width": 350,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 102332
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/murram-and-foundation-stones",
+      "index": 0,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones.webp",
+      "width": 350,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 74732
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/machine-cut-stones",
+      "index": 0,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied.webp",
+      "width": 350,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 61550
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/building-bricks",
+      "index": 0,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks.webp",
+      "width": 350,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 53182
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/tipper-truck-hire",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 300,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/excavation-and-loading",
+      "index": 0,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading.webp",
+      "width": 350,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 48908
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/construction-material-delivery",
+      "index": 0,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery.webp",
+      "width": 350,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 51870
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/concrete-mixer-and-vibrator",
+      "index": 0,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator.webp",
+      "width": 350,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 61458
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/formwork-materials",
+      "index": 0,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork.webp",
+      "width": 350,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 71584
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/",
+      "index": 0,
+      "source": "/assets/images/hero-materials-1024.webp",
+      "selected": "/assets/images/hero-materials-1024.webp",
+      "width": 728,
+      "alt": "Piles of sand and ballast with construction vehicles at a material yard",
+      "decoded": true,
+      "bytes": 161622
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-640.webp",
+      "width": 300,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 47576
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 1,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-640.webp",
+      "width": 300,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 48884
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 2,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "width": 300,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 30546
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 3,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-640.webp",
+      "width": 300,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 31192
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 4,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 300,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 5,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 300,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 6,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-640.webp",
+      "width": 300,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 26458
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 7,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 300,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "index": 8,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 300,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 300,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "index": 1,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 300,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "index": 2,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 300,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "index": 3,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 300,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/sand-and-ballast",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied.webp",
+      "width": 728,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 102332
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/murram-and-foundation-stones",
+      "index": 0,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones.webp",
+      "width": 728,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 74732
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/machine-cut-stones",
+      "index": 0,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied.webp",
+      "width": 728,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 61550
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/building-bricks",
+      "index": 0,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks.webp",
+      "width": 728,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 53182
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/tipper-truck-hire",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 302,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/excavation-and-loading",
+      "index": 0,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading.webp",
+      "width": 728,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 48908
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/construction-material-delivery",
+      "index": 0,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery.webp",
+      "width": 728,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 51870
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/concrete-mixer-and-vibrator",
+      "index": 0,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator.webp",
+      "width": 728,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 61458
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/formwork-materials",
+      "index": 0,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork.webp",
+      "width": 728,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 71584
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "index": 0,
+      "source": "/assets/images/hero-materials-1024.webp",
+      "selected": "/assets/images/hero-materials-640.webp",
+      "width": 548.8,
+      "alt": "Piles of sand and ballast with construction vehicles at a material yard",
+      "decoded": true,
+      "bytes": 66640
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-640.webp",
+      "width": 526,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 47576
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 1,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-640.webp",
+      "width": 526,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 48884
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 2,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "width": 526,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 30546
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 3,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-640.webp",
+      "width": 526,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 31192
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 4,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "width": 326,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 17184
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 5,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-400.webp",
+      "width": 326,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 13606
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 6,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-400.webp",
+      "width": 326,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 14726
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 7,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 526,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "index": 8,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 526,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 526,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "index": 1,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 526,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "index": 2,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 526,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "index": 3,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 526,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    },
+    {
+      "profile": "desktop",
+      "route": "/sand-and-ballast",
+      "index": 0,
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "selected": "/assets/images/sand-ballast-supplied-640.webp",
+      "width": 506.7,
+      "alt": "Piles of sand and ballast at an outdoor material yard",
+      "decoded": true,
+      "bytes": 47576
+    },
+    {
+      "profile": "desktop",
+      "route": "/murram-and-foundation-stones",
+      "index": 0,
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "selected": "/assets/images/murram-foundation-stones-640.webp",
+      "width": 506.7,
+      "alt": "Reddish laterite gravel used for groundwork",
+      "decoded": true,
+      "bytes": 48884
+    },
+    {
+      "profile": "desktop",
+      "route": "/machine-cut-stones",
+      "index": 0,
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "selected": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "width": 506.7,
+      "alt": "Grey cut building stones stacked together",
+      "decoded": true,
+      "bytes": 30546
+    },
+    {
+      "profile": "desktop",
+      "route": "/building-bricks",
+      "index": 0,
+      "source": "/assets/images/building-bricks.webp",
+      "selected": "/assets/images/building-bricks-640.webp",
+      "width": 506.7,
+      "alt": "Red building bricks stacked beside masonry",
+      "decoded": true,
+      "bytes": 31192
+    },
+    {
+      "profile": "desktop",
+      "route": "/tipper-truck-hire",
+      "index": 0,
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "selected": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "width": 528,
+      "alt": "White Isuzu FVZ tipper truck with a tipper body",
+      "decoded": true,
+      "bytes": 30500
+    },
+    {
+      "profile": "desktop",
+      "route": "/excavation-and-loading",
+      "index": 0,
+      "source": "/assets/images/excavation-loading.webp",
+      "selected": "/assets/images/excavation-loading-640.webp",
+      "width": 506.7,
+      "alt": "Tracked excavator working on a pile of earth",
+      "decoded": true,
+      "bytes": 25268
+    },
+    {
+      "profile": "desktop",
+      "route": "/construction-material-delivery",
+      "index": 0,
+      "source": "/assets/images/supply-delivery.webp",
+      "selected": "/assets/images/supply-delivery-640.webp",
+      "width": 506.7,
+      "alt": "Trucks moving through a construction site",
+      "decoded": true,
+      "bytes": 26458
+    },
+    {
+      "profile": "desktop",
+      "route": "/concrete-mixer-and-vibrator",
+      "index": 0,
+      "source": "/assets/images/mixer-vibrator.webp",
+      "selected": "/assets/images/mixer-vibrator-640.webp",
+      "width": 506.7,
+      "alt": "Portable red drum concrete mixer",
+      "decoded": true,
+      "bytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/formwork-materials",
+      "index": 0,
+      "source": "/assets/images/formwork.webp",
+      "selected": "/assets/images/formwork-640.webp",
+      "width": 506.7,
+      "alt": "Timber shuttering around concrete masonry",
+      "decoded": true,
+      "bytes": 36266
+    }
+  ],
+  "scope": "Cold local Edge contexts with native image loading; selected file sizes are not production speed or field Core Web Vitals.",
+  "comparisons": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "source": "/assets/images/hero-materials-1024.webp",
+      "before": "/assets/images/hero-materials-400.webp",
+      "after": "/assets/images/hero-materials-400.webp",
+      "beforeBytes": 22480,
+      "afterBytes": 22480
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied-400.webp",
+      "after": "/assets/images/sand-ballast-supplied-400.webp",
+      "beforeBytes": 24648,
+      "afterBytes": 24648
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones-400.webp",
+      "after": "/assets/images/murram-foundation-stones-400.webp",
+      "beforeBytes": 30380,
+      "afterBytes": 30380
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "beforeBytes": 15456,
+      "afterBytes": 15456
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks-400.webp",
+      "after": "/assets/images/building-bricks-400.webp",
+      "beforeBytes": 18844,
+      "afterBytes": 18844
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "beforeBytes": 17184,
+      "afterBytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading-400.webp",
+      "after": "/assets/images/excavation-loading-400.webp",
+      "beforeBytes": 13606,
+      "afterBytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery-400.webp",
+      "after": "/assets/images/supply-delivery-400.webp",
+      "beforeBytes": 14726,
+      "afterBytes": 14726
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator-400.webp",
+      "after": "/assets/images/mixer-vibrator-400.webp",
+      "beforeBytes": 18348,
+      "afterBytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/materials-and-services",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork-400.webp",
+      "after": "/assets/images/formwork-400.webp",
+      "beforeBytes": 20300,
+      "afterBytes": 20300
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "beforeBytes": 17184,
+      "afterBytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading-400.webp",
+      "after": "/assets/images/excavation-loading-400.webp",
+      "beforeBytes": 13606,
+      "afterBytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator-400.webp",
+      "after": "/assets/images/mixer-vibrator-400.webp",
+      "beforeBytes": 18348,
+      "afterBytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork-400.webp",
+      "after": "/assets/images/formwork-400.webp",
+      "beforeBytes": 20300,
+      "afterBytes": 20300
+    },
+    {
+      "profile": "mobile",
+      "route": "/sand-and-ballast",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied-400.webp",
+      "after": "/assets/images/sand-ballast-supplied-400.webp",
+      "beforeBytes": 24648,
+      "afterBytes": 24648
+    },
+    {
+      "profile": "mobile",
+      "route": "/murram-and-foundation-stones",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones-400.webp",
+      "after": "/assets/images/murram-foundation-stones-400.webp",
+      "beforeBytes": 30380,
+      "afterBytes": 30380
+    },
+    {
+      "profile": "mobile",
+      "route": "/machine-cut-stones",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-400.webp",
+      "beforeBytes": 15456,
+      "afterBytes": 15456
+    },
+    {
+      "profile": "mobile",
+      "route": "/building-bricks",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks-400.webp",
+      "after": "/assets/images/building-bricks-400.webp",
+      "beforeBytes": 18844,
+      "afterBytes": 18844
+    },
+    {
+      "profile": "mobile",
+      "route": "/tipper-truck-hire",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "beforeBytes": 17184,
+      "afterBytes": 17184
+    },
+    {
+      "profile": "mobile",
+      "route": "/excavation-and-loading",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading-400.webp",
+      "after": "/assets/images/excavation-loading-400.webp",
+      "beforeBytes": 13606,
+      "afterBytes": 13606
+    },
+    {
+      "profile": "mobile",
+      "route": "/construction-material-delivery",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery-400.webp",
+      "after": "/assets/images/supply-delivery-400.webp",
+      "beforeBytes": 14726,
+      "afterBytes": 14726
+    },
+    {
+      "profile": "mobile",
+      "route": "/concrete-mixer-and-vibrator",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator-400.webp",
+      "after": "/assets/images/mixer-vibrator-400.webp",
+      "beforeBytes": 18348,
+      "afterBytes": 18348
+    },
+    {
+      "profile": "mobile",
+      "route": "/formwork-materials",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork-400.webp",
+      "after": "/assets/images/formwork-400.webp",
+      "beforeBytes": 20300,
+      "afterBytes": 20300
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/",
+      "source": "/assets/images/hero-materials-1024.webp",
+      "before": "/assets/images/hero-materials-960.webp",
+      "after": "/assets/images/sand-ballast-supplied.webp",
+      "beforeBytes": 137868,
+      "afterBytes": 102332
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied-640.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 47576
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones-640.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 48884
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 30546
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks-640.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 31192
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery-640.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 26458
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/sand-and-ballast",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 102332
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/murram-and-foundation-stones",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 74732
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/machine-cut-stones",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 61550
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/building-bricks",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 53182
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/tipper-truck-hire",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/excavation-and-loading",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 48908
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/construction-material-delivery",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 51870
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/concrete-mixer-and-vibrator",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 61458
+    },
+    {
+      "profile": "mobile-retina",
+      "route": "/formwork-materials",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 71584
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/",
+      "source": "/assets/images/hero-materials-1024.webp",
+      "before": "/assets/images/hero-materials-1024.webp",
+      "after": "/assets/images/hero-materials-1024.webp",
+      "beforeBytes": 161622,
+      "afterBytes": 161622
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied-640.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 47576
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones-640.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 48884
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 30546
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks-640.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 31192
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery-640.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 26458
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/materials-and-services",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/sand-and-ballast",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 102332
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/murram-and-foundation-stones",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 74732
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/machine-cut-stones",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 61550
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/building-bricks",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 53182
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/tipper-truck-hire",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/excavation-and-loading",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 48908
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/construction-material-delivery",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 51870
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/concrete-mixer-and-vibrator",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 61458
+    },
+    {
+      "profile": "tablet-retina",
+      "route": "/formwork-materials",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 71584
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "source": "/assets/images/hero-materials-1024.webp",
+      "before": "/assets/images/hero-materials-640.webp",
+      "after": "/assets/images/hero-materials-640.webp",
+      "beforeBytes": 66640,
+      "afterBytes": 66640
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied-640.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 47576
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones-640.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 48884
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 30546
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks-640.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 31192
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-400.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 17184
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-400.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 13606
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery-400.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 14726
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/materials-and-services",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/transport-and-equipment",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    },
+    {
+      "profile": "desktop",
+      "route": "/sand-and-ballast",
+      "source": "/assets/images/sand-ballast-supplied.webp",
+      "before": "/assets/images/sand-ballast-supplied.webp",
+      "after": "/assets/images/sand-ballast-supplied-640.webp",
+      "beforeBytes": 102332,
+      "afterBytes": 47576
+    },
+    {
+      "profile": "desktop",
+      "route": "/murram-and-foundation-stones",
+      "source": "/assets/images/murram-foundation-stones.webp",
+      "before": "/assets/images/murram-foundation-stones.webp",
+      "after": "/assets/images/murram-foundation-stones-640.webp",
+      "beforeBytes": 74732,
+      "afterBytes": 48884
+    },
+    {
+      "profile": "desktop",
+      "route": "/machine-cut-stones",
+      "source": "/assets/images/machine-cut-stones-supplied.webp",
+      "before": "/assets/images/machine-cut-stones-supplied.webp",
+      "after": "/assets/images/machine-cut-stones-supplied-640.webp",
+      "beforeBytes": 61550,
+      "afterBytes": 30546
+    },
+    {
+      "profile": "desktop",
+      "route": "/building-bricks",
+      "source": "/assets/images/building-bricks.webp",
+      "before": "/assets/images/building-bricks.webp",
+      "after": "/assets/images/building-bricks-640.webp",
+      "beforeBytes": 53182,
+      "afterBytes": 31192
+    },
+    {
+      "profile": "desktop",
+      "route": "/tipper-truck-hire",
+      "source": "/assets/images/isuzu-fvz-supplied.webp",
+      "before": "/assets/images/isuzu-fvz-supplied.webp",
+      "after": "/assets/images/isuzu-fvz-supplied-640.webp",
+      "beforeBytes": 53674,
+      "afterBytes": 30500
+    },
+    {
+      "profile": "desktop",
+      "route": "/excavation-and-loading",
+      "source": "/assets/images/excavation-loading.webp",
+      "before": "/assets/images/excavation-loading.webp",
+      "after": "/assets/images/excavation-loading-640.webp",
+      "beforeBytes": 48908,
+      "afterBytes": 25268
+    },
+    {
+      "profile": "desktop",
+      "route": "/construction-material-delivery",
+      "source": "/assets/images/supply-delivery.webp",
+      "before": "/assets/images/supply-delivery.webp",
+      "after": "/assets/images/supply-delivery-640.webp",
+      "beforeBytes": 51870,
+      "afterBytes": 26458
+    },
+    {
+      "profile": "desktop",
+      "route": "/concrete-mixer-and-vibrator",
+      "source": "/assets/images/mixer-vibrator.webp",
+      "before": "/assets/images/mixer-vibrator.webp",
+      "after": "/assets/images/mixer-vibrator-640.webp",
+      "beforeBytes": 61458,
+      "afterBytes": 30960
+    },
+    {
+      "profile": "desktop",
+      "route": "/formwork-materials",
+      "source": "/assets/images/formwork.webp",
+      "before": "/assets/images/formwork.webp",
+      "after": "/assets/images/formwork-640.webp",
+      "beforeBytes": 71584,
+      "afterBytes": 36266
+    }
+  ]
+}

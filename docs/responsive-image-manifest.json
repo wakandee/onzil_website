@@ -1,0 +1,192 @@
+[
+  {
+    "source": "/assets/images/sand-ballast-supplied.webp",
+    "sourceBytes": 102332,
+    "sourceSha256": "d7609f1444d3da970db440a6cda70331788ae9a8d619ad67ed6015f0965cadac",
+    "output": "/assets/images/sand-ballast-supplied-400.webp",
+    "width": 400,
+    "height": 400,
+    "bytes": 24648,
+    "sha256": "3f414fe364e3f27b86efbdeb5c740c2366cbb9406ad857cb80e5ba2344e5f931"
+  },
+  {
+    "source": "/assets/images/sand-ballast-supplied.webp",
+    "sourceBytes": 102332,
+    "sourceSha256": "d7609f1444d3da970db440a6cda70331788ae9a8d619ad67ed6015f0965cadac",
+    "output": "/assets/images/sand-ballast-supplied-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 47576,
+    "sha256": "3da190e8fe715fac4187c3cb0f143d0f227482e039a234890b38c2dfc948fc06"
+  },
+  {
+    "source": "/assets/images/murram-foundation-stones.webp",
+    "sourceBytes": 74732,
+    "sourceSha256": "a718265c679db1e4983ecde70ad7539398eba9ab07d8834229ca9dbe02f43c8f",
+    "output": "/assets/images/murram-foundation-stones-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 30380,
+    "sha256": "2c8a29158f46305fcd011ce05429bd9d9d84a1f6e26a48735ad83ffd2f36c06c"
+  },
+  {
+    "source": "/assets/images/murram-foundation-stones.webp",
+    "sourceBytes": 74732,
+    "sourceSha256": "a718265c679db1e4983ecde70ad7539398eba9ab07d8834229ca9dbe02f43c8f",
+    "output": "/assets/images/murram-foundation-stones-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 48884,
+    "sha256": "92fee28be8d603a60b14f8d3aa7e4eaae7552969bf8abb428cbfed01184f7de5"
+  },
+  {
+    "source": "/assets/images/machine-cut-stones-supplied.webp",
+    "sourceBytes": 61550,
+    "sourceSha256": "621f7af4c735606747c5149c834d933d99170d117f8b9645e10c708e1de02400",
+    "output": "/assets/images/machine-cut-stones-supplied-400.webp",
+    "width": 400,
+    "height": 224,
+    "bytes": 15456,
+    "sha256": "c9d6d46cdc2350471ab939708c83eee9f1da42bb82b173dfe74f3d7406f59124"
+  },
+  {
+    "source": "/assets/images/machine-cut-stones-supplied.webp",
+    "sourceBytes": 61550,
+    "sourceSha256": "621f7af4c735606747c5149c834d933d99170d117f8b9645e10c708e1de02400",
+    "output": "/assets/images/machine-cut-stones-supplied-640.webp",
+    "width": 640,
+    "height": 359,
+    "bytes": 30546,
+    "sha256": "7fa9de29ef14eccd94ca3f2151571ec94dbbb48dda7fa90c7ea9d6c7043f526c"
+  },
+  {
+    "source": "/assets/images/building-bricks.webp",
+    "sourceBytes": 53182,
+    "sourceSha256": "b86e69350059e0d8013214ddff247c92cfbfbcf8458a7add0f673b7130066d61",
+    "output": "/assets/images/building-bricks-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 18844,
+    "sha256": "2ba7f08cd7937c11383e687356a4e461afe986c00f5bb39dc14fa862fac57bbf"
+  },
+  {
+    "source": "/assets/images/building-bricks.webp",
+    "sourceBytes": 53182,
+    "sourceSha256": "b86e69350059e0d8013214ddff247c92cfbfbcf8458a7add0f673b7130066d61",
+    "output": "/assets/images/building-bricks-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 31192,
+    "sha256": "1f9b2583ffbaff140b5ad391550013eb66c57b0d2f26e685235117262d1468d9"
+  },
+  {
+    "source": "/assets/images/isuzu-fvz-supplied.webp",
+    "sourceBytes": 53674,
+    "sourceSha256": "a2eef13ad91b6a537bdd7e0bb2d3e331018e8c2091b63beb8915e1db280f6389",
+    "output": "/assets/images/isuzu-fvz-supplied-400.webp",
+    "width": 400,
+    "height": 282,
+    "bytes": 17184,
+    "sha256": "12b7de74fa39b9806e3bf0e2afa34c16463b52e5eb60853ebda3b4f22514cfcd"
+  },
+  {
+    "source": "/assets/images/isuzu-fvz-supplied.webp",
+    "sourceBytes": 53674,
+    "sourceSha256": "a2eef13ad91b6a537bdd7e0bb2d3e331018e8c2091b63beb8915e1db280f6389",
+    "output": "/assets/images/isuzu-fvz-supplied-640.webp",
+    "width": 640,
+    "height": 450,
+    "bytes": 30500,
+    "sha256": "9b13c75e934c6344d9437b4f9bbe9e175bc9ab6f63933006ffae1d20a0d4f7bf"
+  },
+  {
+    "source": "/assets/images/excavation-loading.webp",
+    "sourceBytes": 48908,
+    "sourceSha256": "8fead4e95a5a42469e448f3b8504a35c83302970f15440518e2a257e74301944",
+    "output": "/assets/images/excavation-loading-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 13606,
+    "sha256": "9bcb6af7be0dd4befbe97fbb083082508c583497e5267880c634a04f48d15aa7"
+  },
+  {
+    "source": "/assets/images/excavation-loading.webp",
+    "sourceBytes": 48908,
+    "sourceSha256": "8fead4e95a5a42469e448f3b8504a35c83302970f15440518e2a257e74301944",
+    "output": "/assets/images/excavation-loading-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 25268,
+    "sha256": "89016959f2fa8420c928bf0e16ff8de0170789cb0233755a4dcc50068a7cc54e"
+  },
+  {
+    "source": "/assets/images/supply-delivery.webp",
+    "sourceBytes": 51870,
+    "sourceSha256": "4531f9e9f3504df764aaf8ca2d81068c8c4041e2a7227f15dff173bf83e46277",
+    "output": "/assets/images/supply-delivery-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 14726,
+    "sha256": "f82454d426dab5747a7c48a4195c4d816e8b54e28508013a81f902333b2c9105"
+  },
+  {
+    "source": "/assets/images/supply-delivery.webp",
+    "sourceBytes": 51870,
+    "sourceSha256": "4531f9e9f3504df764aaf8ca2d81068c8c4041e2a7227f15dff173bf83e46277",
+    "output": "/assets/images/supply-delivery-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 26458,
+    "sha256": "80a491fc3f00a3d6664bc96a01ce8db1f503030231038d2a40b5888c6f63aaff"
+  },
+  {
+    "source": "/assets/images/mixer-vibrator.webp",
+    "sourceBytes": 61458,
+    "sourceSha256": "83a6023674598708c516d8065923c564b8f2daa8ab2290c6457c9d6f9c6d5e7b",
+    "output": "/assets/images/mixer-vibrator-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 18348,
+    "sha256": "b4aa457efdafdf70b99455f6ca62dd7158137561f098772386f303c7faad3299"
+  },
+  {
+    "source": "/assets/images/mixer-vibrator.webp",
+    "sourceBytes": 61458,
+    "sourceSha256": "83a6023674598708c516d8065923c564b8f2daa8ab2290c6457c9d6f9c6d5e7b",
+    "output": "/assets/images/mixer-vibrator-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 30960,
+    "sha256": "4d838e8994324c467f5770df5362a367bdfa912bf7d020d3dabab2d0e40d91f9"
+  },
+  {
+    "source": "/assets/images/formwork.webp",
+    "sourceBytes": 71584,
+    "sourceSha256": "253af8c630f32d6c9cfad7fdc2bce9ca154703dfc597e7af2652ba95a326319e",
+    "output": "/assets/images/formwork-400.webp",
+    "width": 400,
+    "height": 260,
+    "bytes": 20300,
+    "sha256": "512d56f2bf2572e3ea30641cebd4e4ffc6ec2cc6935b8dd87f69d0993cb1acef"
+  },
+  {
+    "source": "/assets/images/formwork.webp",
+    "sourceBytes": 71584,
+    "sourceSha256": "253af8c630f32d6c9cfad7fdc2bce9ca154703dfc597e7af2652ba95a326319e",
+    "output": "/assets/images/formwork-640.webp",
+    "width": 640,
+    "height": 416,
+    "bytes": 36266,
+    "sha256": "459698e003aeef5bfa6bd301036a7e79ea658e198c0c03cd63aa3d98113866c3"
+  },
+  {
+    "source": "/assets/images/hero-materials-1024.webp",
+    "sourceBytes": 161622,
+    "sourceSha256": "d4fe00e2fed2b1dd0ae0ec74601459db4d5d677a4b723b0820aad5e1594dae76",
+    "output": "/assets/images/hero-materials-400.webp",
+    "width": 400,
+    "height": 400,
+    "bytes": 22480,
+    "sha256": "675279c3396ba61ac1845edb6935ddba283e0d847d8f7c1ffee3158c2e9077c5"
+  }
+]
