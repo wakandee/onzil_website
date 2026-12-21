@@ -8,18 +8,22 @@ if (!preg_match('~^https://[a-z0-9-]+\.onzil\.workers\.dev$~D', $previewOrigin))
 }
 $config = require $root . '/app/bootstrap.php';
 $config['deployment'] = ['environment' => 'staging', 'origin' => $previewOrigin, 'base_path' => ''];
+$config['analytics']['enabled'] = false;
+$config['analytics']['test_mode'] = false;
 $business = $config['business'];
 $output = $root . '/storage/cloudflare/release-' . gmdate('Ymd-His');
 if (!mkdir($output . '/assets/_pages', 0700, true)) { throw new RuntimeException('Cannot create release folder.'); }
-$schemaJson = json_encode(business_schema($config), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-$settings = ['origin' => $previewOrigin, 'routes' => [], 'services' => [],
+$settings = ['origin' => $previewOrigin, 'routes' => [], 'services' => [], 'trucks' => [],
     'whatsapp' => contact_number($business['whatsapp']),
-    'schemaHash' => base64_encode(hash('sha256', $schemaJson, true))];
-$render = static function (string $path, array $page, string $serviceId = '', int $status = 200) use ($root, $config, $business, $schemaJson): string {
+    'schemaHashes' => []];
+$render = static function (string $path, array $page, string $serviceId = '', int $status = 200, string $truckId = '') use ($root, $config, $business): string {
     $_GET = $serviceId === '' ? [] : ['service' => $serviceId];
+    if ($truckId !== '') { $_GET['truck'] = $truckId; }
     http_response_code($status);
+    $schemaJson = $status === 200 ? \Onzil\Seo::json($config, $path, $page) : '';
+    $analytics = ['enabled' => false];
     // No PHP session is created during export. The preview never accepts/stores enquiries.
-    $enquiry = ['values' => \Onzil\EnquiryForm::initial($business['services'], $serviceId),
+    $enquiry = ['values' => \Onzil\EnquiryForm::initial($business['services'], $serviceId, $business['trucks'] ?? [], $truckId),
         'errors' => [], 'notice' => '', 'csrf' => '', 'submission' => ''];
     ob_start();
     require $root . '/app/partials/header.php';
@@ -34,20 +38,29 @@ $render = static function (string $path, array $page, string $serviceId = '', in
     return $html;
 };
 foreach (routes($business) as $path => $page) {
-    $asset = '/_pages/' . $page[1] . '.html';
+    $asset = '/_pages/' . (match ($page[1]) { 'service-detail' => 'service-' . $page[3], 'buying-guide' => 'guide-' . $page[3], default => $page[1] }) . '.html';
     file_put_contents($output . '/assets' . $asset, $render($path, $page));
+    $settings['schemaHashes'][$asset] = base64_encode(hash('sha256', \Onzil\Seo::json($config, $path, $page), true));
     $settings['routes'][$path] = $asset;
 }
 foreach ($business['services'] as $service) {
     if (!preg_match('/^[a-z0-9-]+$/D', $service['id'])) { throw new RuntimeException('Invalid service id.'); }
     $asset = '/_pages/contact-' . $service['id'] . '.html';
     file_put_contents($output . '/assets' . $asset, $render('/contact', routes($business)['/contact'], $service['id']));
+    $settings['schemaHashes'][$asset] = base64_encode(hash('sha256', \Onzil\Seo::json($config, '/contact', routes($business)['/contact']), true));
     $settings['services'][$service['id']] = $asset;
+}
+foreach ($business['trucks'] ?? [] as $truck) {
+    if (!preg_match('/^[a-z0-9-]+$/D', $truck['id'])) { throw new RuntimeException('Invalid truck id.'); }
+    $asset = '/_pages/contact-truck-' . $truck['id'] . '.html';
+    file_put_contents($output . '/assets' . $asset, $render('/contact', routes($business)['/contact'], 'transport-tippers', 200, $truck['id']));
+    $settings['schemaHashes'][$asset] = base64_encode(hash('sha256', \Onzil\Seo::json($config, '/contact', routes($business)['/contact']), true));
+    $settings['trucks'][$truck['id']] = $asset;
 }
 file_put_contents($output . '/assets/_pages/not-found.html', $render('/not-found', ['Page not found', 'error', 'The requested page could not be found.'], '', 404));
 $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/public/assets', FilesystemIterator::SKIP_DOTS));
 foreach ($files as $file) {
-    if (!$file->isFile() || !in_array(strtolower($file->getExtension()), ['css', 'js', 'webp', 'png', 'jpg', 'jpeg', 'svg', 'ico'], true)) { continue; }
+    if (!$file->isFile() || !in_array(strtolower($file->getExtension()), ['css', 'js', 'mp4', 'webp', 'png', 'jpg', 'jpeg', 'svg', 'ico'], true)) { continue; }
     $relative = str_replace('\\', '/', substr($file->getPathname(), strlen($root . '/public')));
     $target = $output . '/assets' . $relative;
     if (!is_dir(dirname($target))) { mkdir(dirname($target), 0700, true); }
@@ -63,4 +76,4 @@ file_put_contents($output . '/wrangler.json', json_encode([
     'observability' => ['enabled' => false],
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 file_put_contents($root . '/storage/cloudflare/current-release.txt', $output);
-echo 'Built ' . count($settings['routes']) . ' pages and ' . count($settings['services']) . " service-prefilled forms.\nRelease: " . $output . "\n";
+echo 'Built ' . count($settings['routes']) . ' pages, ' . count($settings['services']) . ' service-prefilled forms and ' . count($settings['trucks']) . " truck-prefilled forms.\nRelease: " . $output . "\n";

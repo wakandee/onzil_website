@@ -7,14 +7,12 @@ final class EnquiryForm
 {
     public const LIMITS = ['name' => 100, 'phone' => 32, 'email' => 254, 'message' => 2000];
 
-    public static function initial(array $services, string $serviceId = ''): array
+    public static function initial(array $services, string $serviceId = '', array $trucks = [], string $truckId = ''): array
     {
         $values = array_fill_keys(array_keys(self::LIMITS), '');
-        foreach ($services as $service) {
-            if ($service['id'] === $serviceId) {
-                $values['message'] = 'I am interested in: ' . $service['name'];
-                break;
-            }
+        $selected = \enquiry_service(['services' => $services, 'trucks' => $trucks], $serviceId, $truckId);
+        if ($selected !== null) {
+            $values['message'] = 'I am interested in: ' . $selected['name'];
         }
         return $values;
     }
@@ -61,8 +59,16 @@ final class EnquiryForm
             && preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/iD', $domain) === 1;
     }
 
+    public static function canSend(array $config): bool
+    {
+        return ($config['mail']['use_local_mail'] ?? false) === true
+            && function_exists('mail')
+            && self::validEmail($config['business']['enquiry_to'] ?? '')
+            && self::validEmail($config['mail']['from_address'] ?? '');
+    }
+
     /** No personal enquiry values are written into the session. */
-    public static function prepare(array $config, string $method, array $input, string $serviceId = ''): array
+    public static function prepare(array $config, string $method, array $input, string $serviceId = '', string $truckId = ''): array
     {
         if (session_status() !== PHP_SESSION_ACTIVE) {
             $directory = dirname(__DIR__, 2) . '/storage/sessions';
@@ -91,9 +97,18 @@ final class EnquiryForm
             $state = ['csrf' => bin2hex(random_bytes(32)), 'submission' => bin2hex(random_bytes(24)), 'expires' => time() + 1800];
             $_SESSION['enquiry'] = $state;
         }
+        $deliver = $method === 'POST' && $validToken && self::canSend($config);
+        if ($deliver) {
+            // Reserve a valid submission before releasing the session lock.
+            $result = self::validate($input);
+            if (!$result['errors']) {
+                $state['submission'] = bin2hex(random_bytes(24));
+                $_SESSION['enquiry'] = $state;
+            }
+        }
         session_write_close();
         $model = [
-            'values' => self::initial($config['business']['services'], $serviceId),
+            'values' => self::initial($config['business']['services'], $serviceId, $config['business']['trucks'] ?? [], $truckId),
             'errors' => [], 'notice' => '', 'status' => 200,
             'csrf' => $state['csrf'], 'submission' => $state['submission'],
         ];
@@ -109,7 +124,18 @@ final class EnquiryForm
             $model['status'] = 422;
             $model['notice'] = 'Please check the highlighted fields.';
         } else {
-            // Step 6 replaces this failure with verified transport acceptance.
+            if ($deliver) {
+                $details = $result['clean'];
+                $body = "Name: {$details['name']}\nPhone: {$details['phone']}\nEmail: {$details['email']}\n\n{$details['message']}";
+                $headers = ['From' => $config['mail']['from_address'], 'MIME-Version' => '1.0',
+                    'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'];
+                if (@mail($config['business']['enquiry_to'], 'ONZIL website enquiry', chunk_split(base64_encode($body)), $headers)) {
+                    $model['ok'] = true;
+                    $model['notice'] = 'Your enquiry was accepted for delivery. Thank you.';
+                    $model['values'] = self::initial([]);
+                    return $model;
+                }
+            }
             $model['status'] = 503;
             $model['notice'] = "We couldn't send your enquiry. Your details are still here. Please try again, call us or send on WhatsApp instead.";
         }

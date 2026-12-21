@@ -1,4 +1,9 @@
 # ONZIL deployment - Phase 9
+Current update (22 November 2026): the owner uploaded directly and corrected the
+initial dev settings. 393 hosted HTTP checks passed. The owner uploaded the
+analytics cookie correction; 25 targeted HTTP and 33 hosted browser checks passed. Follow
+seo-production-acceptance.md; earlier staging instructions remain historical.
+
 Prepared: 25 October 2026
 Status: preview release prepared; no remote upload or deployment has occurred.
 
@@ -79,3 +84,81 @@ live hosting access rules, HTTPS, compression, email delivery or client approval
 - Hosting provider/account and cPanel, VPS or other PHP hosting arrangement.
 - Available deployment access and intended destination directory/document root.
 - Whether an existing site occupies that destination (to preserve its backup).
+
+## SEO phase 4 release update — 22 November 2026
+
+The earlier sections record the original preview package. Current local code has
+sixteen routes and nine dedicated service pages; use a newly reviewed release
+rather than an older archive. See seo-phase-4-verification.md for 3,313 current
+checks, including actual isolated Apache and browser verification. No upload,
+production change, certificate change or global XAMPP configuration change
+was performed.
+
+For the approved production domain, retain the host's private configuration and
+set APP_ENV=production, APP_URL=https://www.onzil.co.ke and APP_BASE_PATH empty.
+Code fixes the production canonical origin to the approved HTTPS/www domain and
+rejects a production subdirectory base. Preserve private recipients/credentials;
+never replace the destination .env with the development copy.
+
+APP_TRUSTED_PROXY_IPS defaults to empty. Set it only to verified literal addresses
+of the actual TLS-terminating proxy. Do not trust arbitrary forwarding headers.
+Check the certificate and HTTP/bare/www behavior at the host before enabling
+production mode, to avoid redirect loops behind a proxy.
+
+Known dynamic GET/HEAD routes have query-preserving 308 normalization. Verify
+combined host/path redirects with service, truck and campaign parameters on the
+actual destination. POST bodies remain in place. Static assets bypass PHP;
+configure or verify their HTTPS/www policy at the hosting edge. Unknown URLs
+must stay 404. Preserve the old service hubs/fragments.
+
+Require mod_headers/mod_deflate (or equivalent hosting behavior) for the tested
+cache/compression behavior. Verify gzip HTML/CSS/JS, public 30-day assets,
+conditional 304, no-store Contact, revalidating production HTML, one-hour
+robots/sitemap, correct security-policy hashes and blocked private files.
+Recheck all sixteen canonical URLs and nine Service/BreadcrumbList graphs.
+Keep preview deployments noindex and verify rollback before any reviewed release.
+
+The local 8130–8132 Apache configuration under storage/apache-seo is a test fixture,
+not production configuration and must not be shipped. Existing email delivery
+remains unavailable; the original email-acceptance requirements above still apply.
+
+## SEO phase 7 route update — 22 November 2026
+
+Current local code now has seventeen page routes, including the new
+/delivery-and-site-preparation resource. Use the latest reviewed package and
+repeat its guide, section, service/model enquiry, sitemap and security-policy
+checks at the destination. See seo-phase-7-verification.md for the current 3,599
+passing local assertions. No destination change or remote upload was performed.
+
+## SEO phase 8 Analytics update — 22 November 2026
+
+The confirmed GA4 stream is G-WG8M5PNJ7W. Local integration passed 3,655 checks;
+Google measurement requests were intercepted, so receipt in the actual account
+is unverified. See seo-phase-8-verification.md and analytics-setup.md.
+
+GA4_ENABLED defaults false. Activate only as part of the reviewed production
+release, using the actual ID and GA4_TEST_MODE=false; preserve all private host
+settings. Recheck consent, privacy copy, CSP, one page view, contact click intent,
+withdrawal and Realtime receipt on the real HTTPS host. Google Ads/campaign
+attribution and Search Console verification are separate pending work.
+
+The private Apache fixture now also uses loopback 8133 for intercepted analytics
+tests. It and the downloaded provider test snapshot must not be deployed.
+
+## cPanel release preparation and subsequent direct upload — 22 November 2026
+
+The package was prepared for dev.onzil.co.ke on Truehost cPanel. The owner
+subsequently chose direct production upload and reported extracting it live.
+Follow cpanel-production-switch.md to correct the active staging settings;
+another extraction is not needed. The original cpanel-staging-upload.md records
+the earlier staging workflow; older preview archives above are historical.
+The new ZIP includes a generated public staging .env, not the private local file.
+It excludes private mail fields, sessions, logs, test files and credentials.
+
+See seo-phase-9-verification.md for 4,184 passing local checks, including the
+frozen archive tested in preferred public-root and release-root fallback layouts.
+The owner corrected staging settings after upload; 393 hosted HTTP checks passed.
+The cookie patch is uploaded and verified. The owner's Analytics screenshot
+confirms basic receipt (two active users); named-event account checks remain pending.
+Email delivery remains unimplemented; entering SMTP settings alone does not
+enable it. Preserve the host's other private configuration values.

@@ -10,7 +10,7 @@ function check(ok, label) { assert.ok(ok, label); checks++; }
 const defaults = {name:'Test customer',phone:'0716519223',email:'',message:'Ballast to site.'};
 function create(values={}, transport) {
   let focused = null;
-  const element = (value='') => ({value,textContent:'',hidden:false,disabled:false,attrs:{},events:{},validity:{typeMismatch:false},
+  const element = (value='') => ({dataset:{},dispatchEvent(event){this.lastEvent=event.type;},value,textContent:'',hidden:false,disabled:false,attrs:{},events:{},validity:{typeMismatch:false},
     addEventListener(event,callback) { this.events[event]=callback; },
     setAttribute(k,v) {this.attrs[k]=v;}, removeAttribute(k){delete this.attrs[k];}, focus(){focused=this;}});
   const fields=Object.fromEntries(Object.entries({...defaults,...values,csrf_token:'csrf',submission_token:'submission'}).map(([k,v])=>[k,element(v)]));
@@ -20,7 +20,7 @@ function create(values={}, transport) {
   for(const key of Object.keys(defaults)) nodes[key+'-error']=element();
   const calls=[];const window={events:{},addEventListener(k,v){this.events[k]=v;},setTimeout(){return 1;},clearTimeout(){}};
   const failure={headers:{get:()=> 'application/json'},json:async()=>({ok:false,notice:'Could not send. Use WhatsApp.',errors:{},csrf:'new-csrf',submission:'submission'})};
-  const context={document:{getElementById:key=>nodes[key]},window,AbortController,FormData:class {
+  const context={document:{getElementById:key=>nodes[key]},window,Event,AbortController,FormData:class {
     constructor(){this.data=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));}
     set(k,v){this.data[k]=v;}
   },fetch:async(url,options)=>{calls.push({url,options});return transport ? transport(options,failure) : failure;}};

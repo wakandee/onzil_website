@@ -13,8 +13,17 @@ check(contact_number('0112345678') === '+254112345678', '01 format');
 check(contact_number('+254 716 519 223') === '+254716519223', 'international format');
 check(contact_number('071651922') === null, 'short number rejected');
 check(contact_number('+255716519223') === null, 'wrong country rejected');
-check(!isset(routes($config['business'])['/gallery']), 'empty Gallery has no route');
+check(display_phone('+254727312507') === '0727 312507', 'approved phone display');
+check(display_phone('0112345678') === '0112 345678', '01 phone display');
+check(display_phone('not a phone') === '', 'invalid phone has no display label');
 $business = $config['business'];
+$business['photos'] = [];
+$business['videos'] = ['loading' => ['Loader', 7, []]];
+check(isset(routes($business)['/gallery']), 'video enables Gallery');
+$business['videos'] = ['missing-media' => ['Missing', 7, []]];
+check(!isset(routes($business)['/gallery']), 'missing video hidden');
+$business['videos'] = [];
+check(!isset(routes($business)['/gallery']), 'empty Gallery has no route');
 $business['photos'] = [['verified' => false, 'src' => '/assets/images/example.webp', 'alt' => 'Materials', 'caption' => 'Materials']];
 check(!isset(routes($business)['/gallery']), 'unverified Gallery hidden');
 $business['photos'][0]['verified'] = true;
@@ -64,9 +73,15 @@ try {
     check(str_contains($html, 'wa.me/254700000002'), 'rendered WhatsApp updates');
     check(str_contains($html, 'mailto:public@example.test'), 'rendered email updates');
     check(!str_contains($html, 'private@example.test'), 'private recipient not rendered');
+    check(str_contains($html, 'Call 0700 000001'), 'phone label follows environment configuration');
+    $contactPoint = business_schema($alternate)['contactPoint'];
+    check($contactPoint['telephone'] === '+254700000001' && $contactPoint['email'] === 'public@example.test'
+        && !str_contains(json_encode($contactPoint), 'private@example.test'), 'search contact uses public settings only');
     $business['phone'] = $business['whatsapp'] = $business['email'] = '';
     ob_start(); require dirname(__DIR__) . '/app/partials/contact-links.php'; $html = ob_get_clean();
     check(trim($html) === '', 'empty contacts produce no block');
+    $alternate['business'] = $business;
+    check(!isset(business_schema($alternate)['contactPoint']), 'empty contacts omit search contact');
 } finally {
     foreach ($previous as $key => $value) { putenv($value === false ? $key : $key . '=' . $value); }
 }

@@ -20,14 +20,14 @@ export function validate(values) {
   }
   return errors;
 }
-function headers(type='text/html; charset=UTF-8') {
+function headers(type='text/html; charset=UTF-8',schemaHash='') {
   return new Headers({'Content-Type':type,'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'strict-origin-when-cross-origin','X-Robots-Tag':'noindex, nofollow',
-    'Content-Security-Policy':`default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' 'sha256-${settings.schemaHash}'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'`,
+    'Content-Security-Policy':`default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'${schemaHash?" 'sha256-"+schemaHash+"'":''}; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'`,
     'Cache-Control':'no-store'});
 }
-function respond(request,body,status=200,type) {
-  return new Response(request.method==='HEAD'?null:body,{status,headers:headers(type)});
+function respond(request,body,status=200,type,schemaHash='') {
+  return new Response(request.method==='HEAD'?null:body,{status,headers:headers(type,schemaHash)});
 }
 async function pageHTML(request,env,asset) {
   const url=new URL(request.url); url.pathname=asset;url.search='';
@@ -99,15 +99,24 @@ async function enquiry(request,env) {
 export default {
   async fetch(request,env) {
     try {
-      const url=new URL(request.url), path=url.pathname;
+      const url=new URL(request.url), rawPath=url.pathname;
+      let path;
+      try {path=decodeURIComponent(rawPath);} catch {return respond(request,'Invalid request.',400,'text/plain; charset=UTF-8');}
+      if(/[\x00-\x1f\x7f\\]/.test(path))return respond(request,'Invalid request.',400,'text/plain; charset=UTF-8');
+      let clean=path.replace(/\/{2,}/g,'/');
+      for(const prefix of ['/public','/index.php']){
+        if(clean===prefix || clean.startsWith(prefix+'/'))clean='/'+clean.slice(prefix.length).replace(/^\/+/, '');
+      }
+      clean=clean==='/'?clean:clean.replace(/\/+$/,'');
+      const known=Object.hasOwn(settings.routes,clean)||['/robots.txt','/sitemap.xml'].includes(clean);
+      if(known)path=clean;
       const isContact=path==='/contact';
       if(request.method==='POST' && isContact) return await enquiry(request,env);
       if(!['GET','HEAD'].includes(request.method)) {
         const response=respond(request,'This request could not be completed.',405,'text/plain; charset=UTF-8');
         response.headers.set('Allow',isContact?'GET, HEAD, POST':'GET, HEAD');return response;
       }
-      const clean=path==='/'?path:path.replace(/\/+$/,'');
-      if(path!==clean && Object.hasOwn(settings.routes,clean)) {
+      if(rawPath!==clean && known) {
         const response=respond(request,'',308);response.headers.set('Location',clean+url.search);return response;
       }
       if(path==='/robots.txt')return respond(request,'User-agent: *\nDisallow: /\n',200,'text/plain; charset=UTF-8');
@@ -115,18 +124,20 @@ export default {
         const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(settings.routes).map(p=>'<url><loc>'+settings.origin+p+'</loc></url>').join('')+'</urlset>';
         return respond(request,xml,200,'application/xml; charset=UTF-8');
       }
-      if(/^\/assets\/(?:images|styles|scripts)\/[a-zA-Z0-9_.-]+\.(?:css|js|webp|png|jpe?g|svg|ico)$/.test(path)) {
+      if(/^\/assets\/(?:images|styles|scripts|videos)\/[a-zA-Z0-9_.-]+\.(?:css|js|mp4|webp|png|jpe?g|svg|ico)$/.test(path)) {
         const asset=await env.ASSETS.fetch(request);
         if(!asset.ok)return respond(request,'Not found.',404,'text/plain; charset=UTF-8');
         const response=new Response(request.method==='HEAD'?null:asset.body,asset);
         response.headers.set('X-Content-Type-Options','nosniff');response.headers.set('X-Robots-Tag','noindex, nofollow');
-        response.headers.set('Cache-Control','public, max-age=3600');return response;
+        response.headers.set('Cache-Control','public, max-age=2592000');return response;
       }
       let asset=Object.hasOwn(settings.routes,path)?settings.routes[path]:null;
       const service=url.searchParams.get('service')||'';
       if(isContact && Object.hasOwn(settings.services,service))asset=settings.services[service];
+      const truck=url.searchParams.get('truck')||'';
+      if(isContact && service==='transport-tippers' && Object.hasOwn(settings.trucks||{},truck))asset=settings.trucks[truck];
       const html=await pageHTML(request,env,asset||'/_pages/not-found.html');
-      return respond(request,html,asset?200:404);
+      return respond(request,html,asset?200:404,undefined,settings.schemaHashes?.[asset]||'');
     } catch {
       return respond(request,'We could not load this page. Please try again.',500,'text/plain; charset=UTF-8');
     }

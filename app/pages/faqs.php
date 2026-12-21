@@ -1,5 +1,6 @@
 <p class="eyebrow">Before you order</p><h1>Frequently Asked Questions</h1>
 <p class="lead">Practical answers to help you describe your requirements and plan your next delivery or service.</p>
+<p>Preparing a materials or truck-hire enquiry? <a href="<?= e(site_url($config, '/delivery-and-site-preparation')) ?>">Use the delivery and site preparation guide</a> to gather the details and questions for ONZIL.</p>
 <?php
 $faqGroups = [];
 foreach ($business['faqs'] as $faq) { $faqGroups[$faq['category'] ?? 'Ordering and quotations'][] = $faq; }

@@ -8,6 +8,12 @@
   function setOpen(open, restoreFocus = false) {
     toggle.setAttribute('aria-expanded', String(open));
     header.classList.toggle('menu-open', open);
+    toggle.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+    if (!open) {
+      nav.scrollTop = 0;
+      const picker = nav.querySelector('.service-picker[open]');
+      if (picker) picker.open = false;
+    }
     if (restoreFocus) toggle.focus();
   }
   // Navigation stays visible if JavaScript is unavailable.
@@ -79,4 +85,60 @@
     if (trigger) trigger.focus();
     image.removeAttribute('src');
   });
+})();
+
+(() => {
+  const picker = document.querySelector('.service-picker');
+  if (picker) {
+    for (const event of ['click','focusin']) document.addEventListener(event,e=>{
+      if (!picker.contains(e.target)) picker.open=false;
+    });
+    picker.addEventListener('keydown',e=>{
+      if (e.key==='Escape' && picker.open) {
+        e.stopPropagation();
+        picker.open=false;
+        picker.querySelector('summary').focus();
+      }
+    });
+  }
+  const controls=document.querySelector('.clip-controls');
+  const grid=document.querySelector('.film-grid');
+  if (!grid) return;
+  const items=[...grid.children];
+  grid.addEventListener('play',e=>{
+    grid.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()});
+  },true);
+  if (!controls) return;
+  const [prev,next]=controls.querySelectorAll('button');
+  const label=controls.querySelector('span');
+  const step=()=>items[1].offsetLeft-items[0].offsetLeft;
+  let current = -1;
+  function update(){
+    const index = Math.max(0, Math.min(items.length - 1, Math.round(grid.scrollLeft / (step() || 1))));
+    if (index === current) return;
+    current = index;
+    label.textContent=(index+1)+' / '+items.length;
+    prev.disabled=index===0;
+    next.disabled=index>=items.length-1;
+  }
+  prev.onclick=()=>grid.scrollBy({left:-step()});
+  next.onclick=()=>grid.scrollBy({left:step()});
+  grid.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  controls.hidden=false;
+  update();
+})();
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!motion.matches || !('IntersectionObserver' in window)) return;
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      if (target.matches(':focus-within, :target')) continue;
+      target.classList.add('entering');
+      target.addEventListener('animationend', () => target.classList.remove('entering'), {once:true});
+    }
+  });
+  document.querySelectorAll('.service-card,.service-summary').forEach(card => reveal.observe(card));
 })();

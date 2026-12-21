@@ -88,5 +88,14 @@
     "license": "Pexels License",
     "license_url": "https://www.pexels.com/license/",
     "changes": "Resized and compressed to WebP in 640, 960 and 1600 pixel widths."
+  },
+  {
+    "service": "supplied-images",
+    "title": "Sand and ballast, building stones, bricks, concrete mixer and Isuzu FVZ images",
+    "author": "Supplied by ONZIL",
+    "source": "",
+    "license": "Publication permission confirmed by the project owner on 22 November 2026",
+    "license_url": "",
+    "changes": "Resized and compressed to WebP. Images are illustrative and do not establish ONZIL project or fleet ownership."
   }
 ]

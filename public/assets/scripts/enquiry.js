@@ -7,6 +7,15 @@
   const button = document.getElementById('enquiry-submit');
   const notice = document.getElementById('form-notice');
   const whatsapp = document.getElementById('enquiry-whatsapp');
+  const emailDraft = document.getElementById('enquiry-email-draft');
+  if (emailDraft) {
+    const base = emailDraft.href;
+    emailDraft.addEventListener('click', event => {
+      event.preventDefault();
+      const body = ['Name: '+fields.name.value,'Phone: '+fields.phone.value,'Email: '+fields.email.value,'',fields.message.value].join('\n');
+      window.location.assign(base + '&body=' + encodeURIComponent(body));
+    });
+  }
   let pending = false;
   function normalisePhone(value) {
     const compact = value.replace(/[\s()-]+/g, '');
@@ -44,6 +53,10 @@
     updateWhatsapp();
   }));
   updateWhatsapp();
+  if (button.hidden) {
+    form.addEventListener('submit', e=>e.preventDefault());
+    return;
+  }
   window.addEventListener('pageshow', () => {
     pending = false;
     button.disabled = false;
@@ -54,6 +67,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending) return;
+    delete notice.dataset.ok;
     const errors = {};
     for (const [key, input] of Object.entries(fields)) {
       const value = input.value.trim();
@@ -90,7 +104,15 @@
       if (result.csrf) form.elements.namedItem('csrf_token').value = result.csrf;
       if (result.submission) form.elements.namedItem('submission_token').value = result.submission;
       for (const key of Object.keys(fields)) fieldError(key, result.errors?.[key]);
-      // No success path until the server implements accepted delivery in Step 6.
+      if (response.ok && result.ok === true) {
+        Object.values(fields).forEach(field=>{field.value=''});
+        updateWhatsapp();
+        notice.dataset.ok = 'true';
+        form.dispatchEvent(new Event('onzil-accepted'));
+        showNotice(result.notice);
+        return;
+      }
+      form.dispatchEvent(new Event('onzil-failed'));
       showNotice(result.notice || "We couldn't send your enquiry. Your details are still here. Please try again, call us or use WhatsApp.");
     } catch {
       showNotice("We couldn't confirm that your enquiry was sent. Your details are still here. Please try again, call us or use WhatsApp.");

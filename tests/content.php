@@ -10,11 +10,33 @@ function render_page(string $name, array $config): string {
 }
 $home = render_page('home', $config);
 $services = render_page('services', $config);
+$truckPage = render_page('truck-hire', $config);
+preg_match('~<article[^>]*id="isuzu-fvz"[^>]*>(.*?)</article>~s', $truckPage, $fvzCard);
+preg_match('~<article[^>]*id="isuzu-fvr90"[^>]*>(.*?)</article>~s', $truckPage, $fvrCard);
+verify(str_contains($fvzCard[1] ?? '', '/assets/images/isuzu-fvz-supplied.webp'), 'FVZ image belongs to the FVZ model section');
+verify(!str_contains($fvrCard[1] ?? '', '<img'), 'unconfirmed FVR90 image is not inferred from the FVZ');
+$alternateHero = $config;
+$alternateHero['business']['hero_image'] = '/assets/images/isuzu-fvz-supplied.webp';
+$alternateHero['business']['hero_image_sources'] = [];
+$alternateHome = explode('</section>', render_page('home', $alternateHero), 2)[0];
+verify(str_contains($alternateHome, '/assets/images/isuzu-fvz-supplied.webp') && !str_contains($alternateHome, 'srcset='), 'alternate hero has no hardcoded image candidates');
+$alternateHero['business']['hero_image_sources'] = ['/assets/images/missing-hero.webp', '/assets/images/isuzu-fvz-supplied.webp'];
+$alternateHome = explode('</section>', render_page('home', $alternateHero), 2)[0];
+verify(!str_contains($alternateHome, 'missing-hero.webp') && str_contains($alternateHome, 'isuzu-fvz-supplied.webp 800w'), 'responsive hero candidates omit missing files and use actual dimensions');
 verify(substr_count($services, 'class="service-card"') === 9, 'all nine services render');
 verify(substr_count($services, 'class="service-category"') === 3, 'three service categories');
 verify(substr_count($services, 'Typical applications') === 9, 'all services explain applications');
-verify(!str_contains($services, '<img'), 'empty service images use icons');
-foreach (['Service areas','ONZIL in pictures','From our customers'] as $label) {
+verify(substr_count($services, '<img') === 9, 'nine illustrative service photographs render');
+verify(preg_match_all('~<img [^>]*loading="lazy"~', $services) === 9, 'service photographs load lazily');
+$noImages = $config;
+foreach ($noImages['business']['services'] as &$service) { $service['image'] = ''; }
+unset($service);
+verify(!str_contains(render_page('services', $noImages), '<img'), 'missing service images use icons');
+verify(str_contains($home, 'Kisii area'), 'confirmed Kisii area renders');
+$noAreas = $config;
+$noAreas['business']['service_areas'] = [];
+verify(!str_contains(render_page('home', $noAreas), 'Service areas'), 'missing optional areas block hidden');
+foreach (['ONZIL in pictures','From our customers'] as $label) {
     verify(!str_contains($home, $label), 'missing optional home block: ' . $label);
 }
 verify(substr_count(render_page('faqs', $config), '<details>') === 9, 'all required FAQ topics');
@@ -40,6 +62,7 @@ $fixture = 'content-check-' . bin2hex(random_bytes(6)) . '.png';
 $target = dirname(__DIR__) . '/public/assets/images/' . $fixture;
 try {
     file_put_contents($target, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII='));
+    $optional['business']['videos'] = [];
     $optional['business']['photos'] = [['src'=>'/assets/images/'.$fixture,'alt'=>'Fixture','caption'=>'Fixture caption','verified'=>false]];
     verify(verified_photos($optional['business']) === [], 'unverified image excluded');
     $optional['business']['photos'][0]['verified'] = true;

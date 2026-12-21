@@ -9,5 +9,19 @@ RewriteRule ^index\.php$ - [L]
 RewriteRule ^ index.php [END]
 
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain application/xml application/json
+    AddOutputFilterByType DEFLATE text/html text/plain application/xml application/json text/css text/javascript application/javascript image/svg+xml
 </IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.mp4$">
+        Header set Cache-Control "public, max-age=604800" "expr=%{REQUEST_STATUS} == 200 || %{REQUEST_STATUS} == 206 || %{REQUEST_STATUS} == 304"
+    </FilesMatch>
+    <FilesMatch "\.(?:css|js|webp|png|jpe?g|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000" "expr=%{REQUEST_STATUS} == 200 || %{REQUEST_STATUS} == 304"
+    </FilesMatch>
+</IfModule>
+
+# Content-hashed CSS/JS URLs use Last-Modified for revalidation across gzip variants.
+<FilesMatch "\.(?:css|js)$">
+    FileETag None
+</FilesMatch>

@@ -9,3 +9,4 @@
 
 /.wrangler/
 /node_modules/
+/output/playwright/
