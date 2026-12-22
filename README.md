@@ -2,9 +2,9 @@
 
 **V2 installed locally on 20 December 2026** · [Home](http://localhost/onzil/) · [Gallery](http://localhost/onzil/gallery) · [Request a quote](http://localhost/onzil/contact)
 
-The XAMPP installation serves 24 pages, including nine service pages, Gallery, three video pages, the delivery checklist and three buying guides. Customers can prepare WhatsApp and email drafts. Direct email submission is disabled. The December 21 SEO update requires deployment to production.
+The XAMPP installation serves 27 pages, including nine service pages, Gallery, six video pages, the delivery checklist and three buying guides. Customers can prepare WhatsApp and email drafts. Direct email submission is disabled. The December 21 update is live. The December 22 changes are local pending deployment.
 
-The Gallery shows six videos. The Isuzu body, site and tailgate clips are supporting footage with no confirmed first-publication date. The Gallery links to individual watch pages at `/gallery/loading`, `/gallery/ballast` and `/gallery/red-soil`. Each page has one primary video, a related quotation link and a video entry in the main sitemap. The favicon and Apple touch icon are PNG versions of the existing brand mark.
+The Gallery shows six videos. The approved approximate release times are 18:00 EAT on 20 December 2026 for the original clips and 11:30 EAT on 21 December 2026 for the three additional clips. The Gallery links to individual watch pages for all six clips. Each page has one primary video, a related quotation link and a video entry in the main sitemap. The favicon and Apple touch icon are PNG versions of the existing brand mark.
 
 ## Run locally
 
@@ -33,7 +33,7 @@ The [delivery planning page](http://localhost/onzil/delivery-and-site-preparatio
 
 Edit [buying-guides.php](app/config/buying-guides.php) for guide text, related service IDs and draft messages. Each entry creates a public route. Keep unpublished drafts outside this file. Quantity examples illustrate comparisons only. They do not specify vehicle capacities. When adding pages, update [guide route expectations](tests/guide-routes.json) and the release route count.
 
-In [business.php](app/config/business.php), `video_published_at` records the first publication of each clip. The original three clips went live on 20 December 2026. Use an ISO 8601 timestamp with seconds and a numeric time zone offset when known, or a Kenyan calendar date (`YYYY-MM-DD`) when only the day is confirmed. Leave unknown dates absent. Re-encoding a clip does not change its publication date.
+The Gallery, watch pages and sitemap share `video_published_at` in [business.php](app/config/business.php). Use a full ISO 8601 timestamp with seconds and a numeric time zone offset. Leave unknown times absent. Re-encoding a clip does not change its publication time.
 
 After deployment, verify the production sitemap contains all 21 canonical addresses before submitting it in Search Console. Check the three new addresses in URL Inspection. Review impressions, clicks and queries by landing page alongside consented enquiry actions. A WhatsApp click alone cannot confirm an enquiry.
 

@@ -2,7 +2,7 @@
 <div class="hero-copy">
 <p class="eyebrow">Kisii, Kenya</p>
 <h1>Building Materials &amp; <span>Tipper Hire in Kisii</span></h1>
-<p class="lead">Get sand, ballast, murram, stones and bricks delivered to your site. Arrange a tipper or book loading equipment.</p>
+<p class="lead">Order sand, ballast, murram, stones or bricks for delivery to your site. Already have the materials? Hire a tipper for transport only.</p>
 <div class="contact-links hero-actions">
 <a class="button" href="<?= e(site_url($config, '/contact')) ?>">Get a Quote &#8599;</a>
 <a class="button secondary" href="#services-title">View services</a>

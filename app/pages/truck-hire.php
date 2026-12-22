@@ -1,11 +1,11 @@
 <?php if (isset($path)): require __DIR__ . '/../partials/breadcrumbs.php'; endif; ?>
 <p class="eyebrow">Construction material transport</p>
 <h1>Tipper Truck Hire in the Kisii Area</h1>
-<p class="lead">Enquire about Isuzu FVZ and Isuzu FVR90 tipper truck hire with ONZIL LIMITED.</p>
-<p>Discuss moving sand, ballast, murram, building stones and other construction materials. Tell us the material, collection point, destination and preferred date so we can review the transport requirements.</p>
+<p class="lead">Hire an Isuzu FVZ or Isuzu FVR90 to move sand, ballast, murram or building stones.</p>
+<p>For a transport quote, tell us what you’re moving, how much, where to collect it and where to deliver it. Include your preferred date and whether a loader is available at pickup.</p>
 <div class="contact-links">
 <?php if ($truckPhone = contact_number($business['phone'])): ?><a class="button" href="tel:<?= e($truckPhone) ?>">Call <?= e(display_phone($truckPhone)) ?></a><?php endif; ?>
-<a class="button secondary" href="<?= e(site_url($config, '/contact') . '?service=transport-tippers') ?>">Enquire About Truck Hire</a>
+<a class="button secondary" href="<?= e(site_url($config, '/contact') . '?service=transport-tippers') ?>">Get a Tipper Hire Quote</a>
 </div>
 
 <section class="content-section" aria-labelledby="truck-models-title">

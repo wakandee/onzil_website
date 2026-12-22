@@ -67,7 +67,7 @@ routes = ['/', '/materials-and-services', '/transport-and-equipment', '/tipper-t
 navigation_routes = routes.copy()
 routes.append('/delivery-and-site-preparation')
 guides = json.loads((ROOT/'tests/guide-routes.json').read_text())
-watch = ['/gallery/loading', '/gallery/ballast', '/gallery/red-soil']
+watch = ['/gallery/loading', '/gallery/ballast', '/gallery/red-soil','/gallery/tipper-walkaround','/gallery/tipper-on-site','/gallery/rear-view']
 routes += guides + watch
 service_routes = json.loads((ROOT/'tests/service-routes.json').read_text())
 routes += [r for r in service_routes.values() if r not in routes]
@@ -97,17 +97,23 @@ for route in routes:
         check(len(p.node('BreadcrumbList').get('itemListElement',[])) == 3, 'visible service breadcrumb schema: '+route)
     elif route == '/gallery':
         check(sum(t=='video' and a.get('preload')=='none' for t,a in p.tags)==6,'six on-demand clips')
-        check(len(p.node('CollectionPage')['hasPart'])==3 and all(v.get('uploadDate') for v in p.node('CollectionPage')['hasPart']), 'schema covers only dated videos')
+        check(len(p.node('CollectionPage')['hasPart'])==6 and all(v.get('uploadDate') for v in p.node('CollectionPage')['hasPart']), 'schema covers only dated videos')
         for clip in ['tipper-walkaround','tipper-on-site','rear-view']:
             check('/assets/videos/'+clip+'.mp4' in html and '/assets/videos/'+clip+'.webp' in html, 'supporting video '+clip)
     elif route in watch:
         video = p.node('VideoObject')
-        check(video.get('uploadDate') == '2026-12-20' and video['url'] == p.canonical()[0], 'video date and page: '+route)
-        check(p.node('WebPage')['mainEntity']['@id'] == video['@id'] and len(p.node('BreadcrumbList')['itemListElement']) == 3, 'watch page graph: '+route)
-        check(sum(t=='video' for t,a in p.tags)==1 and video['contentUrl'].endswith('/'+route.split('/')[-1]+'.mp4'), 'one matching clip: '+route)
+        expected_date = '2026-12-20T18:00:00+03:00' if route in watch[:3] else '2026-12-21T11:30:00+03:00'
+        check(video.get('uploadDate') == expected_date and video['url'] == p.canonical()[0], 'video timestamp and page: '+route)
+        if video:
+            check(p.node('WebPage')['mainEntity']['@id'] == video['@id'], 'watch page graph: '+route)
+        check(len(p.node('BreadcrumbList')['itemListElement']) == 3, 'watch page breadcrumbs: '+route)
+        check(sum(t=='video' for t,a in p.tags)==1 and '/assets/videos/'+route.split('/')[-1]+'.mp4' in html, 'one matching clip: '+route)
         target, label = {
             '/gallery/loading': ('excavation-loading', 'Excavation and loading services'),
             '/gallery/ballast': ('sand-ballast', 'Sand and ballast'),
+            '/gallery/tipper-walkaround': ('transport-tippers', 'Material transportation and tipper truck services'),
+            '/gallery/tipper-on-site': ('supply-delivery', 'General construction material supply and delivery'),
+            '/gallery/rear-view': ('transport-tippers', 'Material transportation and tipper truck services'),
             '/gallery/red-soil': ('transport-tippers', 'Material transportation and tipper truck services')
         }[route]
         quote = '/contact?service='+target
@@ -177,7 +183,11 @@ check('private@example.test' not in html and 'secret-test-marker' not in html, '
 html, status = render('/', overrides={'ONZIL_EMAIL':'</script><script>alert(1)</script>'})
 check('email' not in Page(html).node('Organization') and 'alert(1)' not in html, 'invalid contact cannot inject markup')
 xml, status = render('/sitemap.xml')
-check(len(ET.fromstring(xml).findall('.//{http://www.google.com/schemas/sitemap-video/1.1}video')) == 3, 'three video sitemap entries')
+check(len(ET.fromstring(xml).findall('.//{http://www.google.com/schemas/sitemap-video/1.1}video')) == len(watch), 'six video sitemap entries')
+for item in ET.fromstring(xml).findall('.//{*}video'):
+    slug = item.findtext('{*}content_loc').split('/')[-1].split('.')[0]
+    expected = '2026-12-20T18:00:00+03:00' if '/gallery/'+slug in watch[:3] else '2026-12-21T11:30:00+03:00'
+    check(item.findtext('{*}publication_date') == expected, 'sitemap timestamp: '+slug)
 urls = [n.text for n in ET.fromstring(xml).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 check(set(urls) == {'https://example.test/onzil'+r for r in routes}, 'sitemap matches visible routes')
 xml, status = render('/sitemap.xml', base='', overrides={'APP_ENV':'production','APP_URL':'https://www.onzil.co.ke'})

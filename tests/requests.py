@@ -64,7 +64,7 @@ def request(route='/', method='GET', data=None, cookie='', accept='text/html', p
 
 try:
     paths=['/','/materials-and-services','/transport-and-equipment','/tipper-truck-hire','/about-us','/faqs','/gallery','/contact','/privacy','/delivery-and-site-preparation']
-    paths += json.loads((ROOT/'tests/guide-routes.json').read_text()) + ['/gallery/loading','/gallery/ballast','/gallery/red-soil']
+    paths += json.loads((ROOT/'tests/guide-routes.json').read_text()) + ['/gallery/loading','/gallery/ballast','/gallery/red-soil','/gallery/tipper-walkaround','/gallery/tipper-on-site','/gallery/rear-view']
     service_routes=json.loads((ROOT/'tests/service-routes.json').read_text())
     paths += [r for r in service_routes.values() if r not in paths]
     seen_links=set(); services={}

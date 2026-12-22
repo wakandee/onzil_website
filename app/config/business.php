@@ -37,7 +37,7 @@ return [
         'ballast' => ['A tipper unloads crushed stone', 10, ['sand-ballast','transport-tippers','supply-delivery']],
         'red-soil' => ['Red soil delivered on site', 10, ['transport-tippers','supply-delivery']],
     ],
-    // Supporting footage stays outside the video schema until first publication is confirmed.
+    // Additional clips for the Gallery and selected service pages.
     'supporting_clips' => [
         'tipper-walkaround' => ['Isuzu tipper body and chassis', 11, ['transport-tippers']],
         'tipper-on-site' => ['A tipper on an unpaved site', 8, ['supply-delivery']],
@@ -52,15 +52,21 @@ return [
     'guides' => [],
     'buying_guides' => require __DIR__ . '/buying-guides.php',
     'video_pages' => [
+        'tipper-walkaround' => ['Isuzu Tipper Body and Chassis', 'See the side and rear of an Isuzu tipper, including its body and chassis. Share your load and route for a truck hire quote in the Kisii area.'],
+        'tipper-on-site' => ['Tipper Access on an Unpaved Site', 'See a tipper on unpaved ground. Before arranging delivery, tell us about the approach road, gate width and space to turn at your site.'],
+        'rear-view' => ['Isuzu Tipper Tailgate Close-Up', 'See the rear of an Isuzu tipper and its tailgate. When requesting transport, describe the space behind the truck at your unloading point.'],
         'loading' => ['Loading a Tipper with a Wheel Loader', 'Watch a wheel loader fill a tipper truck. For a loading quote in the Kisii area, share the material, volume and space available for equipment.'],
         'ballast' => ['Ballast Delivery by Tipper Truck', 'Watch a tipper unload crushed stone on site. Request a ballast delivery quote with your quantity, nearest landmark and unloading location.'],
         'red-soil' => ['Red Soil Delivery by Tipper Truck', 'See a tipper unload red soil at a construction site. Ask ONZIL about transport in the Kisii area and share your collection point and destination.'],
     ],
-    // First public release in Kenya. Only the calendar date was confirmed.
+    // Owner-approved approximate first publication times in Kenya (EAT).
     'video_published_at' => [
-        'loading' => '2026-12-20',
-        'ballast' => '2026-12-20',
-        'red-soil' => '2026-12-20',
+        'loading' => '2026-12-20T18:00:00+03:00',
+        'ballast' => '2026-12-20T18:00:00+03:00',
+        'red-soil' => '2026-12-20T18:00:00+03:00',
+        'tipper-walkaround' => '2026-12-21T11:30:00+03:00',
+        'tipper-on-site' => '2026-12-21T11:30:00+03:00',
+        'rear-view' => '2026-12-21T11:30:00+03:00',
     ],
     'equipment_arrangements' => [],
     'specifications' => [],

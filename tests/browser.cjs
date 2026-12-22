@@ -9,7 +9,7 @@ catch { playwright=require(path.resolve(path.dirname(process.execPath),'../node_
 const base=(process.env.ONZIL_TEST_URL || 'http://localhost/onzil').replace(/\/$/,'');
 const serviceRoutes=JSON.parse(fs.readFileSync(path.join(__dirname,'service-routes.json'),'utf8'));
 const guides=JSON.parse(fs.readFileSync(path.join(__dirname,'guide-routes.json'),'utf8'));
-const routes=[...new Set(['/','/materials-and-services','/transport-and-equipment','/tipper-truck-hire','/about-us','/faqs','/gallery','/gallery/loading','/gallery/ballast','/gallery/red-soil','/contact','/privacy','/delivery-and-site-preparation',...guides,...Object.values(serviceRoutes)])];
+const routes=[...new Set(['/','/materials-and-services','/transport-and-equipment','/tipper-truck-hire','/about-us','/faqs','/gallery','/gallery/loading','/gallery/ballast','/gallery/red-soil','/gallery/tipper-walkaround','/gallery/tipper-on-site','/gallery/rear-view','/contact','/privacy','/delivery-and-site-preparation',...guides,...Object.values(serviceRoutes)])];
 let checks=0;
 function check(ok,label){assert.ok(ok,label);checks++;}
 (async()=>{

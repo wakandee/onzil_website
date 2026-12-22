@@ -108,8 +108,8 @@ return [
         'path' => '/excavation-and-loading',
         'title' => 'Excavation & Loading Services in Kisii',
         'heading' => 'Excavation and Loading Services in the Kisii Area',
-        'description' => 'Arrange excavation or material loading in the Kisii area. Describe the job, site access and preferred date to check availability and get a quote.',
-        'intro' => 'ONZIL LIMITED provides support for excavation, site preparation and material loading in the Kisii area. Describe the work, location and site conditions so we can review the requirements with you.',
+        'description' => 'Need soil dug out, moved or loaded into a tipper in the Kisii area? Send your site location and estimated job size for an excavation or loading quote.',
+        'intro' => 'Tell us whether you need digging, loading or both. For excavation, share the approximate length, width and depth. For loading, estimate the number of tipper loads and tell us where the truck can stand.',
         'sections' => [
             ['heading' => 'Explain the task and site conditions', 'paragraphs' => [
                 'An excavation enquiry should explain what needs to be excavated or moved, where the work is located and the stage of the project. Share any relevant instructions or site information from the person overseeing the work.',

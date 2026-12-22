@@ -44,23 +44,27 @@ function action_videos(array $business): array
         return preg_match('/^[a-z0-9-]+$/D', $slug) && is_file($base . '.mp4') && is_file($base . '.webp');
     }, ARRAY_FILTER_USE_KEY);
 }
+function gallery_videos(array $business): array
+{
+    return action_videos($business) + action_videos(['videos' => $business['supporting_clips'] ?? []]);
+}
 function routes(array $business): array
 {
     $routes = [
-        '/' => ['Building Materials & Tipper Hire in Kisii', 'home', 'Order sand, ballast, stones or bricks for your site in the Kisii area. Ask ONZIL LIMITED for a materials delivery or tipper hire quote on WhatsApp.'],
+        '/' => ['Building Materials & Tipper Hire in Kisii', 'home', 'Get sand, ballast, murram, stones or bricks delivered in the Kisii area. Already have a supplier? Request a tipper hire quote for transport only.'],
         '/materials-and-services' => ['Building Materials & Site Services in Kisii', 'services', 'Find sand, ballast, murram, bricks and building stones in the Kisii area. Send ONZIL LIMITED your materials list and location for a delivery quote.'],
         '/transport-and-equipment' => ['Construction Transport & Equipment in Kisii', 'transport', 'Need a tipper, loader or concrete mixer in the Kisii area? Share your site location and the work you need done to check availability and get a quote.'],
-        '/tipper-truck-hire' => ['Isuzu Tipper Truck Hire in Kisii', 'truck-hire', 'Hire an Isuzu FVZ or FVR90 tipper truck in the Kisii area. Send your pickup point, destination and load details to ONZIL LIMITED for a transport quote.'],
+        '/tipper-truck-hire' => ['Isuzu Tipper Truck Hire in Kisii', 'truck-hire', 'Need a tipper in the Kisii area? Get an Isuzu FVZ or FVR90 hire quote by WhatsApp. Share the load, pickup point, destination and preferred date.'],
         '/about-us' => ['About Our Construction Supply Team in Kisii', 'about', 'ONZIL LIMITED supplies construction materials and provides transport and site services for homeowners, fundis and commercial projects in the Kisii area.'],
         '/faqs' => ['Materials Delivery & Truck Hire FAQs', 'faqs', 'Planning a delivery in the Kisii area? Find out what to include in a quote request, how to explain site access and when to ask about tipper hire.'],
         '/delivery-and-site-preparation' => ['Delivery & Site Preparation Guide', 'planning-guide', 'Prepare for a building materials delivery in the Kisii area. Check truck access, unloading space and quantities before requesting your quote.'],
         '/contact' => ['Building Materials & Tipper Quotes in Kisii', 'contact', 'Contact ONZIL LIMITED for building materials, tipper hire and site services in the Kisii area.' . (($phone = display_phone($business['phone'])) ? ' Call ' . $phone . ' or enquire on WhatsApp.' : ' Discuss your site requirements.')],
         '/privacy' => ['Privacy Notice', 'privacy', 'How ONZIL handles the details you share when discussing your enquiry.'],
     ];
-    if (verified_photos($business) || action_videos($business)) {
+    if (verified_photos($business) || gallery_videos($business)) {
         $routes['/gallery'] = ['Loading & Delivery Videos in Kisii', 'gallery', 'Watch ONZIL trucks being loaded and delivering ballast and red soil. Choose a clip to request a quote for loading or transport in the Kisii area.'];
     }
-    foreach (action_videos($business) as $slug => [$caption]) {
+    foreach (gallery_videos($business) as $slug => [$caption]) {
         if (isset($business['video_pages'][$slug])) {
             [$title, $summary] = $business['video_pages'][$slug];
             $routes['/gallery/' . $slug] = [$title, 'watch', $summary, $slug];

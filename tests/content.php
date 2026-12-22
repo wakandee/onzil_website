@@ -63,6 +63,7 @@ $target = dirname(__DIR__) . '/public/assets/images/' . $fixture;
 try {
     file_put_contents($target, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII='));
     $optional['business']['videos'] = [];
+    $optional['business']['supporting_clips'] = [];
     $optional['business']['photos'] = [['src'=>'/assets/images/'.$fixture,'alt'=>'Fixture','caption'=>'Fixture caption','verified'=>false]];
     verify(verified_photos($optional['business']) === [], 'unverified image excluded');
     $optional['business']['photos'][0]['verified'] = true;

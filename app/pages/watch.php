@@ -1,6 +1,6 @@
 <?php
 $slug = $page[3];
-[$caption, $seconds, $related] = $business['videos'][$slug];
+[$caption, $seconds, $related] = $business['videos'][$slug] ?? $business['supporting_clips'][$slug];
 $base = site_url($config, '/assets/videos/' . $slug);
 require __DIR__ . '/../partials/breadcrumbs.php';
 ?>

@@ -1,4 +1,4 @@
-<?php if (action_videos($business)): ?>
+<?php if (gallery_videos($business)): ?>
 <h1>Loading and delivery gallery</h1>
 <p class="lead">Watch a tipper being loaded and unloading ballast and red soil. Take a closer look at the truck body and tailgate, then choose a service to request a quote for your site in the Kisii area.</p>
 <?php require __DIR__ . '/../partials/videos.php'; ?>

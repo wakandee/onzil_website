@@ -50,7 +50,12 @@ try {
                     echo '<video:video><video:thumbnail_loc>' . e($asset . '.webp') . '</video:thumbnail_loc>',
                         '<video:title>', e($entry[0]), '</video:title>',
                         '<video:description>', e($entry[2]), '</video:description>',
-                        '<video:content_loc>', e($asset . '.mp4'), '</video:content_loc></video:video>';
+                        '<video:content_loc>', e($asset . '.mp4'), '</video:content_loc>';
+                    $published = \Onzil\Seo::videoPublishedAt($business, $entry[3]);
+                    if ($published !== null) {
+                        echo '<video:publication_date>', e($published), '</video:publication_date>';
+                    }
+                    echo '</video:video>';
                 }
                 echo '</url>';
             }

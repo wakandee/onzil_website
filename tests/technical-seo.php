@@ -47,12 +47,12 @@ foreach (routes($production['business']) as $path => $page) {
     $visit($graph);
     verify(!$invalidKeys,'no unconfirmed schema facts: '.$path);
     $byType = array_column($graph,null,'@type');
-    if ($path === '/gallery' && ($videos = action_videos($production['business']))) {
+    if ($path === '/gallery' && ($videos = gallery_videos($production['business']))) {
         verify(count($byType['CollectionPage']['hasPart']) === count($videos), 'all gallery clips included');
         foreach ($byType['CollectionPage']['hasPart'] as $clip) {
-            if (in_array(basename($clip['contentUrl']), ['loading.mp4','ballast.mp4','red-soil.mp4'], true)) {
-                verify(($clip['uploadDate'] ?? null) === '2026-12-20', 'confirmed Gallery publication date for ' . $clip['contentUrl']);
-            }
+            $expected = in_array(basename($clip['contentUrl']), ['loading.mp4','ballast.mp4','red-soil.mp4'], true)
+                ? '2026-12-20T18:00:00+03:00' : '2026-12-21T11:30:00+03:00';
+            verify(($clip['uploadDate'] ?? null) === $expected, 'Gallery timestamp for ' . $clip['contentUrl']);
         }
     }
     verify(isset($byType['Organization']) && !isset($byType['LocalBusiness']),'organization used without an invented public address');
@@ -66,10 +66,13 @@ foreach (routes($production['business']) as $path => $page) {
     verify(str_contains(\Onzil\Seo::csp($json),base64_encode(hash('sha256',$json,true))),'exact page CSP hash');
 }
 $fixture = $production;
-$fixture['business']['video_published_at'] = ['loading'=>'2026-02-30', 'ballast'=>'2999-01-01', 'red-soil'=>'2026-12-20'];
+$fixture['business']['video_published_at'] = array_fill_keys(array_keys(gallery_videos($fixture['business'])), '2025-01-15T10:00:00+03:00');
 $sample = \Onzil\Seo::graph($fixture, '/gallery', routes($fixture['business'])['/gallery']);
 $clips = array_column($sample['@graph'], null, '@type')['CollectionPage']['hasPart'];
-verify(array_column($clips, 'uploadDate') === ['2026-12-20'], 'reject impossible and future calendar dates');
+verify(count(array_column($clips, 'uploadDate')) === 6, 'all six clips support dated markup');
+$fixture['business']['video_published_at'] = ['loading'=>'2026-12-20T18:00:00', 'ballast'=>'2999-01-01T18:00:00+03:00', 'red-soil'=>'2026-12-20'];
+$sample = \Onzil\Seo::graph($fixture, '/gallery', routes($fixture['business'])['/gallery']);
+verify(empty(array_column($sample['@graph'], null, '@type')['CollectionPage']['hasPart']), 'reject incomplete timestamps and future dates');
 $fixture['business']['video_published_at'] = ['loading'=>'2025-01-15T10:00:00+03:00', 'ballast'=>'2025-02-30T10:00:00+03:00', 'red-soil'=>'unknown'];
 $sample = \Onzil\Seo::graph($fixture, '/gallery', routes($fixture['business'])['/gallery']);
 $clips = array_column($sample['@graph'], null, '@type')['CollectionPage']['hasPart'];

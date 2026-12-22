@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 checks = 0
 service_routes = json.loads((ROOT/'tests/service-routes.json').read_text())
-routes = list(dict.fromkeys(['/', '/materials-and-services', '/transport-and-equipment', '/tipper-truck-hire', '/about-us', '/faqs', '/contact', '/privacy', '/delivery-and-site-preparation', '/gallery','/gallery/loading','/gallery/ballast','/gallery/red-soil', *json.loads((ROOT/'tests/guide-routes.json').read_text()), *service_routes.values()]))
+routes = list(dict.fromkeys(['/', '/materials-and-services', '/transport-and-equipment', '/tipper-truck-hire', '/about-us', '/faqs', '/contact', '/privacy', '/delivery-and-site-preparation', '/gallery','/gallery/loading','/gallery/ballast','/gallery/red-soil','/gallery/tipper-walkaround','/gallery/tipper-on-site','/gallery/rear-view', *json.loads((ROOT/'tests/guide-routes.json').read_text()), *service_routes.values()]))
 
 def check(ok, label):
     global checks

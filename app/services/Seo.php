@@ -76,6 +76,16 @@ final class Seo
         ] : [];
     }
 
+    public static function videoPublishedAt(array $business, string $slug): ?string
+    {
+        $value = $business['video_published_at'][$slug] ?? null;
+        if (!is_string($value) || !preg_match('/T\d{2}:\d{2}:\d{2}[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)$/D', $value) || str_contains($value, "\0")) {
+            return null;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!' . DATE_ATOM, $value);
+        return $date && $date->format(DATE_ATOM) === $value && $date->getTimestamp() <= time() ? $value : null;
+    }
+
     public static function graph(array $config, string $path, array $page): array
     {
         $business = $config['business'];
@@ -114,7 +124,7 @@ final class Seo
             $graph[] = ['@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $crumbs];
             $webPage['breadcrumb'] = ['@id' => $url . '#breadcrumb'];
         }
-        if (($path === '/gallery' || $page[1] === 'watch') && ($clips = \action_videos($business))) {
+        if (($path === '/gallery' || $page[1] === 'watch') && ($clips = \gallery_videos($business))) {
             $watch = $page[1] === 'watch';
             if ($watch) {
                 $clips = [$page[3] => $clips[$page[3]]];
@@ -127,15 +137,9 @@ final class Seo
                     'description' => $title . '. Silent clip from the ONZIL loading and delivery gallery.',
                     'thumbnailUrl' => $asset . '.webp', 'contentUrl' => $asset . '.mp4',
                     'duration' => 'PT' . (int)$duration . 'S'];
-                $published = $business['video_published_at'][$slug] ?? '';
-                if (is_string($published) && $published !== '' && !str_contains($published, "\0")) {
-                    // Preserve day precision when the original publication time is unknown.
-                    $format = strlen($published) === 10 ? 'Y-m-d' : DATE_ATOM;
-                    $date = \DateTimeImmutable::createFromFormat('!' . $format, $published, new \DateTimeZone('Africa/Nairobi'));
-                    if ($date && $date->format($format) === $published && $date->getTimestamp() <= time()) {
-                        $video['uploadDate'] = $published;
-                    }
-                }
+                $published = self::videoPublishedAt($business, $slug);
+                if ($published === null) { continue; }
+                $video['uploadDate'] = $published;
                 if (isset($business['video_pages'][$slug])) {
                     $video['url'] = \absolute_url($config, '/gallery/' . $slug);
                     $video['@id'] = $video['url'] . '#video';
